@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from bisect import bisect_right
 from pathlib import Path
 
 import pymupdf
@@ -14,6 +15,9 @@ CAPTION = re.compile(r"^((?:Table|Figure|Fig\.)\s*(\d+))\s*[:.](?:\s|$)", re.I)
 HEADING = re.compile(r"^#{1,6}\s+")
 ESTIMATE = re.compile(r"[-+]?\d+(?:\.\d+)?\s*\(\s*\d+(?:\.\d+)?\s*\)[▲•]?")
 PIPE = re.compile(r"(?<!\\)\|")
+BENCHMARK_NUMBER = re.compile(r"[+-]?\d+(?:\.\d+)?")
+IR_INTERVAL = re.compile(r"IR\s*∈\s*\[\s*(\d+)\s*,\s*(\d+)\s*\)")
+DATASET_COUNT = re.compile(r"\(\d+ datasets\)")
 
 
 def plain(text):
@@ -70,6 +74,97 @@ def repair_numeric_columns(text, page, rect):
     return "\n".join("|" + "|".join(row) + "|" for row in cells)
 
 
+def wide_benchmark_table(page, rect):
+    """Recover wide numeric tables whose Markdown merges adjacent methods."""
+    clip = rect + (-2, -2, 2, 2)
+    words = page.get_text("words", clip=clip)
+
+    # RUS, CC and IHT identify the method header independently of the
+    # paper ID, table number and order of the remaining methods.
+    for rus in (word for word in words if word[4] == "RUS"):
+        header = sorted(word for word in words
+                        if word[0] >= rus[0] and abs(word[1] - rus[1]) < 0.75)
+        if [word[4] for word in header[:3]] == ["RUS", "CC", "IHT"]:
+            break
+    else:
+        return None
+    base = next((word for word in words if word[4] == "Base" and word[2] < rus[0]
+                 and 0 <= rus[1] - word[1] < 8), None)
+    if base is None:
+        return None
+
+    methods = ["Base", *(word[4] for word in header)]
+    if len(methods) < 20 or len(methods) != len(set(methods)):
+        return None
+    centers = [(word[0] + word[2]) / 2 for word in [base, *header]]
+    limits = [(left + right) / 2 for left, right in zip(centers, centers[1:])]
+    data = []
+    for word in sorted(words, key=lambda word: word[1]):
+        if word[1] < rus[3]:
+            continue
+        if not data or abs(word[1] - data[-1][0][1]) >= 0.75:
+            data.append([])
+        data[-1].append(word)
+
+    summary = any(word[4] == "Metric" and word[2] < base[0]
+                  and abs(word[1] - base[1]) < 0.75 for word in words)
+    rows = []
+    for line in data:
+        values = sorted(word for word in line if word[0] >= base[0] - 2)
+        if not any(BENCHMARK_NUMBER.fullmatch(word[4]) for word in values):
+            continue
+        if (len(values) != len(methods)
+                or any(not BENCHMARK_NUMBER.fullmatch(word[4]) for word in values)
+                or any(bisect_right(limits, (word[0] + word[2]) / 2) != index
+                       for index, word in enumerate(values))):
+            return None
+        labels = [word[4] for word in sorted(line) if word[2] < base[0] - 2]
+        if not labels:
+            return None
+        label = labels[-1] if summary else " ".join(labels)
+        rows.append([label, *(word[4] for word in values)])
+
+    if not rows:
+        return None
+    if not summary:
+        if not any(word[4] == "Dataset" and word[2] < base[0]
+                   and abs(word[1] - base[1]) < 0.75 for word in words):
+            return None
+        return markdown_table(["Dataset", *methods], rows)
+
+    # CLIMB prints the interval labels vertically across the score and
+    # rank rows. Read them from the PDF text rather than the Markdown cells.
+    groups, counts = [], []
+    for block in page.get_text("dict", clip=clip)["blocks"]:
+        for line in block.get("lines", []):
+            if abs(line["dir"][0]) > 0.1:
+                continue
+            label = " ".join("".join(span["text"] for span in line["spans"]).split())
+            _, top, _, bottom = line["bbox"]
+            center = (top + bottom) / 2
+            if interval := IR_INTERVAL.fullmatch(label):
+                groups.append((center, f"IR ∈ [{interval[1]}, {interval[2]})"))
+            elif DATASET_COUNT.fullmatch(label):
+                counts.append((center, label))
+    metrics = ["AP", "F1", "BAC"]
+    if (not groups or len(groups) != len(counts)
+            or [row[0] for row in rows] != metrics * 2 * len(groups)):
+        return None
+
+    labeled = []
+    for index, ((group_y, group), (count_y, count)) in enumerate(zip(sorted(groups), sorted(counts))):
+        if abs(group_y - count_y) > 3:
+            return None
+        for stat, offset in (("Score", 0), ("Rank", len(metrics))):
+            start = index * 2 * len(metrics) + offset
+            labeled.extend([f"{group} {count}", stat, *row] for row in rows[start:start + len(metrics)])
+    return markdown_table(["Dataset group", "Statistic", "Metric", *methods], labeled)
+
+
+def markdown_table(header, rows):
+    return "\n".join("|" + "|".join(row) + "|" for row in [header, ["---"] * len(header), *rows])
+
+
 def is_section_heading(page, rect):
     for block in page.get_text("dict", clip=rect + (-2, -2, 2, 2))["blocks"]:
         for line in block.get("lines", []):
@@ -111,7 +206,7 @@ def convert(path, paper_id, title=None, *, asset_dir):
                     text = page.get_text(clip=rect).strip() or text
                     kind = "text"
                 elif layout == "table" and text.startswith("|"):
-                    text = repair_numeric_columns(text, page, rect)
+                    text = wide_benchmark_table(page, rect) or repair_numeric_columns(text, page, rect)
                     kind = "table"
                 elif layout == "title" or (layout == "section-header" and is_section_heading(page, rect)):
                     kind = "heading"
