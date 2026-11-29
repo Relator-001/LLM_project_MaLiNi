@@ -1,12 +1,36 @@
-# SciAudit Student — шаблон для разметки научных статей
+# SciAudit Student — проверка утверждений в научных статьях
 
-Этот репозиторий содержит **структуру файлов, JSON-схемы и синтетические примеры**, но **не содержит готового кода**. Все `.py` (включая `run.py` и `scripts/*.py`) специально созданы пустыми. Реализация — ваша задача.
+В репозитории есть схемы и синтетические примеры для проверки утверждений, а также два скрипта для подготовки статей из PDF.
 
 ## Задача
 
 Для каждого научного утверждения (`claim`) получить **полный текст статьи** и самостоятельно найти подтверждающие, ограничивающие или опровергающие фрагменты (`evidence`). Затем определить один из вердиктов `warranted`, `overclaimed`, `contradicted`, `insufficient`, обосновать его и сохранить ответ в JSONL.
 
 Сравните независимую ручную разметку, **один вызов обычной LLM** и ваш **многошаговый агент**. Для ответов LLM и агента сохраняйте неизменённую и исправленную человеком версии. Итоговую разметку независимым образом проверяет другой студент. Отдельно исследуйте устойчивость агента при смыслосохраняющих изменениях входа.
+
+## Подготовка статей
+
+Используйте Python 3.12. Из корня репозитория выполните:
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/pdf_to_json.py
+python scripts/extract_figures.py
+```
+
+`pdf_to_json.py` читает PDF из `data/raw/` и создаёт JSON в `data/papers/`. В JSON сохраняются текст, таблицы, подписи, номера страниц и идентификаторы блоков `bid`. Если часть формулы не извлекается как текст, скрипт сохраняет фрагмент страницы в PNG и добавляет ссылку на него.
+
+`extract_figures.py` сохраняет рисунки в `data/papers/<ID>_assets/` и добавляет к подписям относительные ссылки на PNG. При повторном запуске сначала пересоздайте JSON, затем добавьте ссылки на рисунки. Для трёх статей проекта получается три JSON, 14 рисунков и 7 фрагментов с формулами. Проверка схемы гарантирует формат JSON. Таблицы и формулы, на которых основаны вердикты, сверяйте с исходными PDF.
+
+## Источники статей
+
+| ID | Статья | Авторы и год |
+| --- | --- | --- |
+| P30 | [When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score](https://aclanthology.org/2026.acl-long.2128/) | Guilherme Fonseca, Gabriel Prenassi, Washington Cunha, Leonardo Chaves Dutra da Rocha, Marcos André Gonçalves (2026) |
+| P49 | [SCORE: Systematic COnsistency and Robustness Evaluation for Large Language Models](https://aclanthology.org/2025.naacl-industry.39/) | Grigor Nalbandyan, Rima Shahbazyan, Evelina Bakhturina (2025) |
+| P50 | [Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs](https://aclanthology.org/2025.emnlp-main.1006/) | Andong Hua, Kenan Tang, Chenhe Gu, Jindong Gu, Eric Wong, Yao Qin (2025) |
+
+PDF опубликованы Association for Computational Linguistics по лицензии [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). JSON и PNG в `data/papers/` получены автоматической конвертацией текста, таблиц и отдельных фрагментов этих PDF.
 
 ## Что заполнять
 
@@ -17,11 +41,10 @@
 - `src/validation.py` — контроль формата данных и существования ссылок на блоки `bid`.
 - `run.py` — единый CLI-запуск baseline/agent.
 - `scripts/validate.py`, `scripts/check_submission.py`, `scripts/score.py` — проверка данных, комплектности и метрик.
-- `requirements.txt` — зависимости ваших реализаций.
 - `reports/report.md`, `reports/contributions.md` — исследовательский отчёт и личный вклад участников.
 - `tests/` — собственные тесты команды.
 
-Все эти файлы сейчас **пустые**. Команды запуска в следующем разделе — **контракт, который нужно реализовать**, а не уже работающая программа.
+Этот список описывает этапы проекта после подготовки статей.
 
 ## Формат данных
 
@@ -31,14 +54,13 @@
 - `schemas/student_annotation.schema.json`: разметка человека, исправления и согласованная версия (`supporting_eids` также содержит `bid`).
 - `schemas/review.schema.json`: независимая проверка другим участником.
 
-Формат `.jsonl`: один JSON-объект в одной строке, UTF-8. Все строки, относящиеся к одному утверждению, имеют один `instance_id`. `article_path` указывает на путь от корня проекта. Для реальных статей заполните `data/papers/`, а материалы для сдачи — `data/submission/`. Не копируйте синтетические примеры как реальные результаты.
+Формат `.jsonl`: один JSON-объект в одной строке, UTF-8. Все строки, относящиеся к одному утверждению, имеют один `instance_id`. `article_path` указывает на путь от корня проекта. Готовые статьи находятся в `data/papers/`. Материалы для сдачи сохраняйте в `data/submission/`. Не копируйте синтетические примеры как реальные результаты.
 
-В `data/examples/` лежат синтетические (вымышленные) данные: статья, вход, ручная разметка, ответы моделей, их исправления, финальная разметка и иллюстрация проверки устойчивости. Все файлы в `data/submission/` и `data/robustness/` пока **пусты**, чтобы вы их заполняли сами.
+В `data/examples/` лежат синтетические (вымышленные) данные: статья, вход, ручная разметка, ответы моделей, их исправления, финальная разметка и иллюстрация проверки устойчивости.
 
-## Ожидаемые команды запуска (реализуют студенты)
+## Контракт запуска проверки утверждений
 
 ```bash
-python -m pip install -r requirements.txt
 python run.py --method baseline --input data/submission/inputs.jsonl --output data/submission/llm_raw.jsonl
 python run.py --method agent --input data/submission/inputs.jsonl --output data/submission/agent_raw.jsonl
 python scripts/validate.py --kind input --path data/submission/inputs.jsonl
