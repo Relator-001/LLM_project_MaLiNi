@@ -20,17 +20,33 @@ python scripts/extract_figures.py
 
 `pdf_to_json.py` читает PDF из `data/raw/` и создаёт JSON в `data/papers/`. В JSON сохраняются текст, таблицы, подписи, номера страниц и идентификаторы блоков `bid`. Если часть формулы не извлекается как текст, скрипт сохраняет фрагмент страницы в PNG и добавляет ссылку на него.
 
-`extract_figures.py` сохраняет рисунки в `data/papers/<ID>_assets/` и добавляет к подписям относительные ссылки на PNG. При повторном запуске сначала пересоздайте JSON, затем добавьте ссылки на рисунки. Для трёх статей проекта получается три JSON, 14 рисунков и 7 фрагментов с формулами. Проверка схемы гарантирует формат JSON. Таблицы и формулы, на которых основаны вердикты, сверяйте с исходными PDF.
+`extract_figures.py` сохраняет рисунки в `data/papers/<ID>_assets/` и добавляет к подписям относительные ссылки на PNG. При повторном запуске сначала пересоздайте JSON, затем добавьте ссылки на рисунки. Для трёх статей проекта получается три JSON, 18 рисунков и 5 фрагментов с формулами (23 PNG). Проверка схемы гарантирует формат JSON. Таблицы и формулы, на которых основаны вердикты, сверяйте с исходными PDF.
 
 ## Источники статей
 
-| ID | Статья | Авторы и год |
-| --- | --- | --- |
-| P30 | [When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score](https://aclanthology.org/2026.acl-long.2128/) | Guilherme Fonseca, Gabriel Prenassi, Washington Cunha, Leonardo Chaves Dutra da Rocha, Marcos André Gonçalves (2026) |
-| P49 | [SCORE: Systematic COnsistency and Robustness Evaluation for Large Language Models](https://aclanthology.org/2025.naacl-industry.39/) | Grigor Nalbandyan, Rima Shahbazyan, Evelina Bakhturina (2025) |
-| P50 | [Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs](https://aclanthology.org/2025.emnlp-main.1006/) | Andong Hua, Kenan Tang, Chenhe Gu, Jindong Gu, Eric Wong, Yao Qin (2025) |
+| paper_id | № в списке статей | Статья | Авторы и год |
+| --- | --- | --- | --- |
+| P30 | — | [When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score](https://aclanthology.org/2026.acl-long.2128/) | Guilherme Fonseca, Gabriel Prenassi, Washington Cunha, Leonardo Rocha, Marcos André Gonçalves (2026) |
+| P48 | 49 | [CLIMB: Class-imbalanced Learning Benchmark on Tabular Data](https://arxiv.org/abs/2505.17451) | Zhining Liu, Zihao Li, Ze Yang, Tianxin Wei, Jian Kang, Yada Zhu, Hendrik Hamann, Jingrui He, Hanghang Tong (2025) |
+| P49 | 50 | [SCORE: Systematic COnsistency and Robustness Evaluation for Large Language Models](https://aclanthology.org/2025.naacl-industry.39/) | Grigor Nalbandyan, Rima Shahbazyan, Evelina Bakhturina (2025) |
 
-PDF опубликованы Association for Computational Linguistics по лицензии [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). JSON и PNG в `data/papers/` получены автоматической конвертацией текста, таблиц и отдельных фрагментов этих PDF.
+PDF опубликованы Association for Computational Linguistics и MIT (NeurIPS 2025 Datasets and Benchmarks) по лицензии [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). JSON и PNG в `data/papers/` получены автоматической конвертацией текста, таблиц и отдельных фрагментов этих PDF.
+
+Статья «Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs» в подготовку не входит: для неё нет ни PDF, ни JSON в этом репозитории, поэтому она не используется в `data/submission/`.
+
+Полные библиографические данные (название, авторы, год, версия, ссылка на публикацию, локальные PDF/JSON) и карта `bid` → место в статье (`section`, страница, номер таблицы/рисунка) лежат в `data/submission/paper_sources.jsonl`.
+
+## Нумерация статей и утверждений
+
+Внутренние `paper_id` в репозитории и номера статей в списке курса — разные шкалы. Все данные проекта используют внутренние `paper_id`, потому что от них зависят имена файлов `data/papers/<paper_id>.json` и, следовательно, ссылки `bid` на доказательства:
+
+| № в списке статей | paper_id | статья | префикс instance_id | набор утверждений |
+| --- | --- | --- | --- | --- |
+| 49 | `P48` | CLIMB | `p48_*` | `inputs_marina_49.jsonl` |
+| 50 | `P49` | SCORE | `p49_*` | `inputs_lilya_50.jsonl` |
+| — | `P30` | When High Accuracy Hides Poor Calibration… | `p30_*` | — |
+
+Префикс `instance_id` всегда совпадает с `paper_id`: `p48_01` → `data/papers/P48.json`, `p49_01` → `data/papers/P49.json`. Поэтому в статье `P49` номер 50 из списка курса, а в статье `P48` — номер 49.
 
 ## Что заполнять
 
