@@ -1,0 +1,8 @@
+{
+  "instance_id": "p48_02",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": ["b0061"],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The table in b0061 directly reports macro F1 scores for SMOTEBagging (0.766) and SMOTEBoost (0.719) in the IR ∈ [50, 1000) group, supporting the claim."
+}

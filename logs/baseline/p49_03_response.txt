@@ -1,0 +1,8 @@
+{
+  "instance_id": "p49_03",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": [b0111, b0112, b0113, b0114, b0115],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The paper directly states that Mistral Nemo 12B's accuracy on AGIEval ranged from 35.9% to 65.1%, a difference of 29.2 percentage points, which matches the claim."
+}

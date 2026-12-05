@@ -1,0 +1,8 @@
+{
+  "instance_id": "p30_02",
+  "verdict": "overclaimed",
+  "confidence": 0.95,
+  "predicted_eids": ["b0072", "b0078", "b0084", "b0093", "b0097"],
+  "issue_tags": ["comparison_not_supported", "numerical_inconsistency"],
+  "rationale_short": "The paper shows that traditional metrics like ECE and BS are misleading in high-effectiveness regimes, while BBS reveals poor calibration. However, the claim that 'Transformer-based models consistently outperform traditional classifiers' is overclaimed as the paper shows that traditional models like LR can be better calibrated."
+}

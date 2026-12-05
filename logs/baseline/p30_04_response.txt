@@ -1,0 +1,8 @@
+{
+  "instance_id": "p30_04",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": ["b0094", "b0095", "b0072", "b0079", "b0097"],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The paper directly states that RoBERTa yields the worst results in four of six datasets and ties for worst in the remaining two, supported by BBS results."
+}

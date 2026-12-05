@@ -1,0 +1,8 @@
+{
+  "instance_id": "p49_01",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": [105, 106, 107, 108, 109],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The paper explicitly states that an outlier prompt caused accuracy drops in MMLU-Pro and AGIEval boxplots, supporting the claim."
+}

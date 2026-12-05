@@ -1,3 +1,11 @@
 PyMuPDF==2.2
 pymupdf4llm==2.2
 jsonschema==4.26.0
+
+# LLM-baseline
+transformers>=4.52.4,<5
+accelerate
+bitsandbytes
+rank-bm25
+torch
+tqdm

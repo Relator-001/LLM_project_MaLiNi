@@ -1,0 +1,8 @@
+{
+  "instance_id": "p48_05",
+  "verdict": "overclaimed",
+  "confidence": 0.95,
+  "predicted_eids": ["b0063", "b0064", "b0066", "b0068", "b0086"],
+  "issue_tags": ["numerical_inconsistency", "comparison_not_supported"],
+  "rationale_short": "The paper shows that IHT performance varies with imbalance, but does not directly link IHT to improved mean AUPRC with increasing imbalance. The evidence supports a narrower claim than the original."
+}

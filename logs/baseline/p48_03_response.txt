@@ -1,0 +1,8 @@
+{
+  "instance_id": "p48_03",
+  "verdict": "overclaimed",
+  "confidence": 0.95,
+  "predicted_eids": ["b0059", "b0069"],
+  "issue_tags": ["comparison_not_supported"],
+  "rationale_short": "The paper states that in extreme imbalance, Balanced Random Forest (BRF) had higher balanced accuracy than no-balancing but lower AUPRC. However, the specific values (0.880 vs. 0.746 for BAC and 0.329 vs. 0.426 for AUPRC) are not directly supported by the provided data, which lacks explicit numerical comparisons for these metrics in the extreme imbalance group."
+}

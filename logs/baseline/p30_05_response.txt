@@ -1,0 +1,8 @@
+{
+  "instance_id": "p30_05",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": [102, 103, 104, 105, 106],
+  "issue_tags": ["numerical_inconsistency"],
+  "rationale_short": "The paper explicitly states that recalibration reduced BBS for Mistral on the digg dataset from 0.82 to 0.43, supporting the claim."
+}
