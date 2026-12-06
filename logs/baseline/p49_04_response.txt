@@ -1,0 +1,8 @@
+{
+  "instance_id": "p49_04",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": [b0115, b0116, b0117, b0118, b0119],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The paper directly states that Qwen-2 72B achieved a consistency rate of 74.6% on MATH with non-greedy inference using five random seeds and a temperature of 0.7, supporting the claim."
+}

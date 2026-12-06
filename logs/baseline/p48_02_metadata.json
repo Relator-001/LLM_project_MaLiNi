@@ -1,0 +1,6 @@
+{
+  "strategy": "bm25",
+  "context_tokens": 18753,
+  "generation_tokens": 126,
+  "runtime_seconds": 50.13945531845093
+}

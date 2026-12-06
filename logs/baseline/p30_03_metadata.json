@@ -1,0 +1,6 @@
+{
+  "strategy": "full_text",
+  "context_tokens": 17224,
+  "generation_tokens": 132,
+  "runtime_seconds": 44.00471305847168
+}

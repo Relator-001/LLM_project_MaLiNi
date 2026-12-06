@@ -1,0 +1,26 @@
+[
+  {
+    "instance_id": "p30_05",
+    "error": "106 is not of type 'string'\n\nFailed validating 'type' in schema['properties']['predicted_eids']['items']:\n    {'type': 'string', 'minLength': 1}\n\nOn instance['predicted_eids'][4]:\n    106"
+  },
+  {
+    "instance_id": "p49_01",
+    "error": "109 is not of type 'string'\n\nFailed validating 'type' in schema['properties']['predicted_eids']['items']:\n    {'type': 'string', 'minLength': 1}\n\nOn instance['predicted_eids'][4]:\n    109"
+  },
+  {
+    "instance_id": "p49_02",
+    "error": "Expecting value: line 5 column 22 (char 98)"
+  },
+  {
+    "instance_id": "p49_03",
+    "error": "Expecting value: line 5 column 22 (char 98)"
+  },
+  {
+    "instance_id": "p49_04",
+    "error": "Expecting value: line 5 column 22 (char 98)"
+  },
+  {
+    "instance_id": "p49_05",
+    "error": "122 is not of type 'string'\n\nFailed validating 'type' in schema['properties']['predicted_eids']['items']:\n    {'type': 'string', 'minLength': 1}\n\nOn instance['predicted_eids'][4]:\n    122"
+  }
+]

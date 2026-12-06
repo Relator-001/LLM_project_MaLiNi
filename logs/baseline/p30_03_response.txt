@@ -1,0 +1,8 @@
+{
+  "instance_id": "p30_03",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": ["b0082", "b0084", "b0087", "b0093", "b0102"],
+  "issue_tags": ["numerical_inconsistency"],
+  "rationale_short": "The paper directly states that BBS reveals LR is better calibrated than Transformer models, supported by numerical evidence in tables and figures showing BBS values for LR being lower than those for Transformers."
+}
