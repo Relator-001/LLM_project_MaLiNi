@@ -1,0 +1,1117 @@
+{
+  "paper_id": "P30",
+  "title": "When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score",
+  "blocks": [
+    {
+      "bid": "b0001",
+      "page": 1,
+      "kind": "heading",
+      "section": "When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score",
+      "text": "\n\n# **When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score**"
+    },
+    {
+      "bid": "b0002",
+      "page": 1,
+      "kind": "text",
+      "section": "When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score",
+      "text": "\n\n**Guilherme Fonseca**<sup>**1**</sup> **, Gabriel Prenassi**<sup>**2**</sup> **, Washington Cunha**<sup>**3**</sup> **, Leonardo Rocha**<sup>**2**</sup> , **Marcos André Gonçalves**<sup>**1**</sup>"
+    },
+    {
+      "bid": "b0003",
+      "page": 1,
+      "kind": "text",
+      "section": "When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score",
+      "text": "\n\n1Federal University of Minas Gerais, 2Federal University of São João del Rei,"
+    },
+    {
+      "bid": "b0004",
+      "page": 1,
+      "kind": "text",
+      "section": "When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score",
+      "text": "\n\n3State University of Campinas, Brasil,"
+    },
+    {
+      "bid": "b0005",
+      "page": 1,
+      "kind": "text",
+      "section": "When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score",
+      "text": "\n\n{guilhermefonseca, mgoncalv}@dcc.ufmg.br, wcunha@unicamp.br, prenassigabriel@aluno.ufsj.edu.br, lcrocha@ufsj.edu.br"
+    },
+    {
+      "bid": "b0006",
+      "page": 1,
+      "kind": "heading",
+      "section": "Abstract",
+      "text": "\n\n## **Abstract**"
+    },
+    {
+      "bid": "b0007",
+      "page": 1,
+      "kind": "text",
+      "section": "Abstract",
+      "text": "\n\nTransformer-based Small (SLMs) and Large Language Models (LLMs) achieve strong effectiveness in text classification (TC), yet deployment requires reliable confidence estimates. Although miscalibration in Transformers has been reported, evidence for TC under fine-tuning remains limited. We evaluate the calibration of fine-tuned SLMs and LLMs against Logistic Regression, a classical, well-calibrated baseline, and find that, despite superior effectiveness, Transformers remain markedly overconfident. Crucially, we show that widely used calibration metrics, such as Expected Calibration Error and Brier Score, become biased in high-effectiveness regimes, where the dominance of correct predictions masks severe miscalibration on errors, sometimes even suggesting better calibration than Logistic Regression, a well-known calibrated method. To address this limitation, we propose the Balanced Brier Score (BBS), which balances the contribution of correct and incorrect predictions within confidence bins. BBS reveals substantially poorer calibration in both SLMs and LLMs, consistent with qualitative evidence from calibration curves. These findings challenge current calibration assessment practices and provide a more reliable alternative for evaluating confidence quality, particularly in high-effectiveness regimes where miscalibration may otherwise be underestimated."
+    },
+    {
+      "bid": "b0008",
+      "page": 1,
+      "kind": "heading",
+      "section": "1 Introduction",
+      "text": "\n\n## **1 Introduction**"
+    },
+    {
+      "bid": "b0009",
+      "page": 1,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nTransformer-based models achieve remarkable effectiveness in text classification, but their confidence estimates remain systematically unreliable. As a fundamental NLP task, Text Classification (TC) underpins applications such as sentiment analysis (Ribeiro et al., 2016), text categorization (Cunha et al., 2025a), and hate speech detection (Davidson et al., 2017). Small Language Models (SLMs), such as BERT and RoBERTa, and Large Language Models (LLMs), such as Llama and GPT,"
+    },
+    {
+      "bid": "b0010",
+      "page": 1,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nhave substantially advanced TC effectiveness, with fine-tuning consistently emerging as the strongest paradigm over zero-shot and in-context learning (ICL) (Cunha et al., 2025a; Bucher and Martini, 2024). More critically, we show that widely used calibration metrics can contradict qualitative evidence, suggesting good calibration even when models are clearly overconfident."
+    },
+    {
+      "bid": "b0011",
+      "page": 1,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nBeyond high effectiveness, a reliable TC system must also be **well calibrated** , meaning its predicted probabilities should align with the true likelihoods of correctness (Guo et al., 2017; Brier, 1950). Calibration is essential in decision-making scenarios, particularly in high-stakes contexts (Kumar et al., 2019). Even highly accurate models can be unsafe if their confidence estimates are misleading: in healthcare, miscalibration may lead to inappropriate triage decisions, while in credit assessment, it can result in unjust loan denials. Recent work has increasingly exposed calibration limitations in Transformer-based models. Studies in Question Answering (Tian et al., 2023) and relation extraction (de Oliveira et al., 2025) show that these models are often poorly calibrated, typically displaying strong overconfidence. However, in the context of TC, most prior studies concentrate on zero-shot or ICL scenarios (Li et al., 2025), offering limited insight into calibration behavior when models are fine-tuned."
+    },
+    {
+      "bid": "b0012",
+      "page": 1,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nThis leads to a crucial blind spot: current literature rarely examines calibration in extremely high-effectiveness regimes, typically attained after **fine-tuning** . This omission is consequential, as tuning remains the pathway to **maximum** effectiveness, precisely where calibration matters most. Moreover, even without tuning, LLMs already operate in high-effectiveness regimes in TC tasks, making the calibration question practically unavoidable. Importantly, SLMs **require** fine-tuning to reach peak performance and often rival or surpass LLMs in TC (Cunha et al., 2025a;"
+    },
+    {
+      "bid": "b0013",
+      "page": 2,
+      "kind": "caption",
+      "section": "1 Introduction",
+      "text": "\n\nFigure 1: Calibration curves (a, b, c) and confidence histograms (d, e, f) for Qwen3, RoBERTa, and LR on the SentistrengthDigg2L dataset. In the calibration curves, \"Expected\" denotes the ideal calibration line, where confidence equals empirical accuracy, and \"Predicted\" corresponds to the observed empirical accuracy within each confidence bin. A well-calibrated model should have both lines closely aligned. Calibration curves reveal that while LR closely follows the ideal diagonal, both Qwen3 and RoBERTa systematically deviate from it, indicating pervasive overconfidence (RQ1). Confidence histograms show that Transformer-based models concentrate virtually all predictions in the highest-confidence bin (> 0.9), explaining why traditional metrics are dominated by well-calibrated correct predictions and fail to expose miscalibration on errors (RQ2).\n<!-- figure-asset:start -->\n![Figure 1](<P30_assets/figure_001_p002.png>)\n<!-- figure-asset:end -->",
+      "label": "Figure 1"
+    },
+    {
+      "bid": "b0014",
+      "page": 2,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nBucher and Martini, 2024), meaning tuned models represent the predominant deployment scenario. Consequently, failing to analyze calibration in such settings leaves a significant gap in our understanding of how these widely deployed models behave when practitioners rely on their predictions."
+    },
+    {
+      "bid": "b0015",
+      "page": 2,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nAccordingly, our first contribution is a comprehensive analysis of the calibration behavior of **fine-tuned** Transformer-based TC models. We begin with **RQ1** : _How do tuned Transformers (SLMs and LLMs) trade off effectiveness and calibration in TC?_ To answer this, we evaluate tuned LLMs – Llama3.1 (Dubey et al., 2024), Qwen3 (Yang et al., 2025), Gemma (Team et al., 2024), and Mistral (Jiang et al., 2023) – and compare them against RoBERTa (Liu et al., 2019), a strong SLM baseline (Cunha et al., 2025b), and Logistic Regression (LR), a widely recognized calibrated model (Cunha et al., 2023a). While tuned LLMs consistently achieve superior Macro-F1, our calibration analyses expose a clear and concerning pattern: despite their high effectiveness, **Transformer-based models remain poorly calibrated** ."
+    },
+    {
+      "bid": "b0016",
+      "page": 2,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nFigure 1(a–c) makes this explicit. Qwen3 and RoBERTa diverge strongly from ideal calibration across confidence ranges, whereas LR remains closely aligned with expected accuracy, as a truly calibrated model should (DeGroot and Fienberg, 1983; Niculescu-Mizil and Caruana, 2005)."
+    },
+    {
+      "bid": "b0017",
+      "page": 2,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nThis exposes a deeper question: _Is this miscalibration intrinsic, or are current calibration metrics failing in high-effectiveness regimes?_ We formalize this as **RQ2** : _Are traditional calibration_"
+    },
+    {
+      "bid": "b0018",
+      "page": 2,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\n_metrics reliable for highly effective TC models?_ Surprisingly, although calibration curves clearly reveal overconfidence, Expected Calibration Error (ECE) and Brier Score (BS) often suggest excellent calibration, sometimes even surpassing LR. This contradiction demonstrates that widely used calibration metrics can contradict qualitative evidence, suggesting good calibration even when models are clearly overconfident."
+    },
+    {
+      "bid": "b0019",
+      "page": 2,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nA detailed decomposition explains why. Transformers tend to be reasonably calibrated for correct predictions but severely miscalibrated for errors, which still receive extremely high confidence. Since more than 90% of predictions often lie above 0.9 confidence, incorrect predictions become both rare and dangerously overconfident. As a consequence, global metrics become dominated by correct predictions, masking true calibration weaknesses. When we exclude ultra-high-confidence predictions, calibration scores deteriorate dramatically, confirming that traditional metrics systematically obscure risk."
+    },
+    {
+      "bid": "b0020",
+      "page": 2,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nGrounded in this limitation, we introduce our second main contribution: the **Balanced Brier Score (BBS)** – a calibration metric designed to remain informative in high-effectiveness regimes. BBS balances contributions from correct and incorrect predictions within each confidence bin, preventing dominance bias and producing substantially more faithful calibration assessments under extreme accuracy and confidence concentration."
+    },
+    {
+      "bid": "b0021",
+      "page": 2,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nThis motivates **RQ3** : _How does BBS reassess the calibration of Transformer-based TC models?_"
+    },
+    {
+      "bid": "b0022",
+      "page": 3,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nOur results demonstrate that BBS consistently reveals substantially poorer calibration than traditional metrics suggest, while strongly aligning with qualitative evidence from curves and prediction distributions. This confirms that BBS provides a more reliable and practically meaningful characterization of calibration in Transformer-based TC."
+    },
+    {
+      "bid": "b0023",
+      "page": 3,
+      "kind": "text",
+      "section": "1 Introduction",
+      "text": "\n\nIn summary, we make two key contributions: (1) the first comprehensive calibration study of **finetuned** Transformer-based TC models, showing that widely used metrics can significantly misrepresent model behavior in high-effectiveness regimes; and (2) the proposal of the **Balanced Brier Score (BBS)** , a metric designed explicitly for such regimes, offering a more faithful and actionable assessment of calibration for both SLMs and LLMs."
+    },
+    {
+      "bid": "b0024",
+      "page": 3,
+      "kind": "heading",
+      "section": "2 Related Work",
+      "text": "\n\n## **2 Related Work**"
+    },
+    {
+      "bid": "b0025",
+      "page": 3,
+      "kind": "text",
+      "section": "2 Related Work",
+      "text": "\n\nResearch on neural calibration has evolved alongside the shift from traditional classifiers to deep learning. Seminal work by (Guo et al., 2017) showed that, unlike classical models, Deep Neural Networks (DNNs) are often miscalibrated despite strong effectiveness. They linked miscalibration to architectural and training factors (depth, width, weight decay, Batch Normalization) and demonstrated that post-hoc methods such as Temperature Scaling (Platt et al., 1999) can mitigate overconfidence. Although (Guo et al., 2017) includes TC experiments, it predates Transformer architectures (Vaswani et al., 2017), which later reshaped TC (Cunha et al., 2025b)."
+    },
+    {
+      "bid": "b0026",
+      "page": 3,
+      "kind": "text",
+      "section": "2 Related Work",
+      "text": "\n\nMore recent work examines calibration in pretrained SLMs. Studies such as (Desai and Durrett, 2020) and (Xiao et al., 2022) evaluate BERT (Devlin et al., 2018) and RoBERTa (Liu et al., 2019) across in-domain and out-of-domain NLP tasks. Both report substantially poorer out-of-domain calibration and reaffirm the usefulness of Temperature Scaling, consistent with (Guo et al., 2017). In Section 6.4, we analyze how our proposed metric behaves under Temperature Scaling and find that, although it improves calibration on some datasets, SLMs and LLMs remain poorly calibrated overall."
+    },
+    {
+      "bid": "b0027",
+      "page": 3,
+      "kind": "text",
+      "section": "2 Related Work",
+      "text": "\n\nParallel efforts investigate LLM calibration, particularly for generation and reasoning. Surveys such as (Shorinwa et al., 2025) and (Liu et al., 2025) summarize challenges and overconfidence risks, while works like (Lyu et al., 2025) and (Ulmer et al., 2024) explore alternative confidence estimation strategies. In TC, (Li et al., 2025) stud-"
+    },
+    {
+      "bid": "b0028",
+      "page": 3,
+      "kind": "text",
+      "section": "2 Related Work",
+      "text": "\n\nies low-resource ICL settings, showing systematic miscalibration and proposing self-ensembling."
+    },
+    {
+      "bid": "b0029",
+      "page": 3,
+      "kind": "text",
+      "section": "2 Related Work",
+      "text": "\n\n**Our work differs in two key ways.** First, unlike prior studies focusing on zero-shot, ICL, or out-of-domain scenarios, we analyze calibration in _fine-tuned_ Transformer-based TC models – the high-effectiveness regime in which they are commonly deployed. Second, whereas prior work relies on standard calibration metrics, we show that such metrics can be misleading in these regimes, motivating our **Balanced Brier Score (BBS)** , which remains informative when predictions are highly confident and overwhelmingly correct."
+    },
+    {
+      "bid": "b0030",
+      "page": 3,
+      "kind": "heading",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\n## **3 Traditional Calibration Metrics**"
+    },
+    {
+      "bid": "b0031",
+      "page": 3,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\nIn this section, we review widely adopted traditional calibration metrics. We begin by formally defining TC and model calibration. Let _D_ = _{_ ( _xi, yi_ ) _}_<sup>_N_</sup> _i_ =1<sup>denote the test set, where</sup><sup>_xi_is</sup> an input text and _yi ∈{_ 1 _, . . . , K}_ its true label. A classifier _f_ maps _xi_ to a probability vector _p_ ˆ _i_ , with predicted label _y_ ˆ _i_ = arg max _k p_ ˆ _i_ and associated confidence _c_ ˆ _i_ = max _k p_ ˆ _i_ . A model is **perfectly calibrated** if, for any confidence level _c ∈_ [0 _,_ 1], the empirical probability of correctness matches _c_ , i.e., P(ˆ _y_ = _y |_ ˆ _c_ = _c_ ) = _c_ ."
+    },
+    {
+      "bid": "b0032",
+      "page": 3,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\nTo quantify model calibration, two metrics are widely used in the literature (Guo et al., 2017; Ulmer et al., 2024): the Brier Score (BS) and the Expected Calibration Error (ECE)."
+    },
+    {
+      "bid": "b0033",
+      "page": 3,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\n**Brier Score (BS) (Brier, 1950):** It measures the quality of probabilistic predictions by computing the Mean Squared Error (MSE) between the predicted probability distribution and the true label (encoded as a one-hot vector). It is defined as:"
+    },
+    {
+      "bid": "b0034",
+      "page": 3,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\n![Original PDF notation](<P30_assets/math_p003_b0034.png>)"
+    },
+    {
+      "bid": "b0035",
+      "page": 3,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\nwhere _p_ ˆ _i,k_ is the predicted probability for class _k_ and _oi,k_ is an indicator equal to 1 if _yi_ = _k_ and 0 otherwise. BS ranges from [0 _,_ 2], with lower values indicating better calibration."
+    },
+    {
+      "bid": "b0036",
+      "page": 3,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\n**Expected Calibration Error (ECE) (Naeini et al., 2015):** It partitions predictions into _M_ bins based on confidence ˆ _c_ . Let _Bm_ be the indices of samples in bin _m_ . ECE is computed as the weighted average of the absolute gap between bin accuracy acc( _Bm_ ) and mean bin confidence conf( _Bm_ ):"
+    },
+    {
+      "bid": "b0037",
+      "page": 3,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\n![Original PDF notation](<P30_assets/math_p003_b0037.png>)"
+    },
+    {
+      "bid": "b0038",
+      "page": 4,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\nwhere _N_ is the total number of samples. Following prior work (Li et al., 2025), we use _M_ = 10. ECE ranges from [0 _,_ 1], and, as in BS, lower values indicate better calibration."
+    },
+    {
+      "bid": "b0039",
+      "page": 4,
+      "kind": "text",
+      "section": "3 Traditional Calibration Metrics",
+      "text": "\n\nOther works propose variants of ECE, such as the three metrics presented in (Nixon et al., 2019): SCE, which considers all class probabilities rather than only the maximum confidence; ACE, which modifies the bin separation strategy by using equalmass adaptive bins; and TACE, which adds a minimum confidence threshold for instances. There is also the cw-ECE metric, proposed by (Kull et al., 2019), which, similarly to SCE, computes calibration for each class individually. Although these variants introduce meaningful modifications relative to the original metric, they all share ECE’s limitation in high-effectiveness regimes (as detailed in Section 6): the aggregation of predictions without distinguishing between correct and incorrect ones. Consequently, in models with high accuracy and elevated confidence, correct predictions dominate the computation, diluting the contribution of overconfident errors. For this reason, we chose to use only ECE: besides being the most widely adopted metric in the literature (Chidambaram et al., 2024), it is already sufficient to highlight the problem we analyze, whereas using its variants would not substantially change this conclusion."
+    },
+    {
+      "bid": "b0040",
+      "page": 4,
+      "kind": "heading",
+      "section": "4 Balanced Brier Score (BBS) Proposal",
+      "text": "\n\n## **4 Balanced Brier Score (BBS) Proposal**"
+    },
+    {
+      "bid": "b0041",
+      "page": 4,
+      "kind": "text",
+      "section": "4 Balanced Brier Score (BBS) Proposal",
+      "text": "\n\nAs we shall see in Section 6.2, in TC scenarios where Transformer-based models (SLMs and LLMs) achieve very high effectiveness, correct predictions overwhelmingly dominate the evaluation space. In this regime, traditional calibration metrics such as ECE and BS become biased: they are influenced by many highly confident correct predictions and therefore suggest that models are better calibrated than they actually are."
+    },
+    {
+      "bid": "b0042",
+      "page": 4,
+      "kind": "text",
+      "section": "4 Balanced Brier Score (BBS) Proposal",
+      "text": "\n\nMore specifically, we observe that correct predictions typically present high confidence and low calibration error (with BS values close to 0). Conversely, incorrect predictions are also made with very high confidence, but incur substantially higher error (often BS _>_ 1). However, because incorrect cases are few relative to the total, their contribution to the global Brier Score and to ECE is heavily diluted. As a result, the final metric values appear artificially low, masking systematic overconfidence on errors – precisely the type of miscalibration most harmful in real applications."
+    },
+    {
+      "bid": "b0043",
+      "page": 4,
+      "kind": "text",
+      "section": "4 Balanced Brier Score (BBS) Proposal",
+      "text": "\n\nTo address this limitation, we propose the **Balanced Brier Score (BBS)** , a calibration metric designed to remain reliable in high-effectiveness, high-confidence regimes. The key idea is to ensure that the contribution of incorrect predictions is not overwhelmed by the abundance of correct ones. Instead of averaging over all samples, BBS computes the Brier Score on a _balanced_ evaluation set where correct and incorrect predictions contribute symmetrically within each confidence region."
+    },
+    {
+      "bid": "b0044",
+      "page": 4,
+      "kind": "text",
+      "section": "4 Balanced Brier Score (BBS) Proposal",
+      "text": "\n\nThe **BBS** computation proceeds as follows in six steps: **(1) Binning:** First, given a set of _N_ instances _D_ = _{_ ( _yi, pi_ ) _}_<sup>_N_</sup> _i_ =1<sup>,where</sup><sup>_yi∈{_1</sup><sup>_, . . . , K}_is</sup> the ground truth label and _pi_ is the probability vector assigned by a classifier _f_ , the predictions are partitioned into _M_ confidence _bins_ . This grouping is based on the prediction confidence _c_ ˆ _i_ = max _pi_ , following a process similar to the one used in ECE<sup>1</sup> . **(2) Splitting:** For each _bin Bm_ , split the samples into two groups: correct predictions ( _Cm_ , where _y_ ˆ _i_ = _yi_ ) and incorrect predictions ( _Im_ , where _y_ ˆ _i̸_ = _yi_ ). **(3) Balancing Size:** For each bin, we define the balancing size _km_ as the minimum between the number of correct predictions and the number of incorrect predictions: _km_ = min( _|Cm|, |Im|_ ). **(4) Bin Balancing:** Apply random undersampling to the majority group in _Bm_ , such that both groups contain exactly _km_ instances. **(5) Aggregation:** Let _Bm_<sup>_′_be</sup> the resulting balanced subset for _bin m_ , and let _D_<sup>_′_</sup> =<sup>[symbol in PDF]</sup><sup>_M_</sup> _m_ =1<sup>_B_</sup> _m_<sup>_′_be the union of all balanced</sup><sup>_bins_.</sup> **(6) Calculation:** Compute the standard Brier Score over _D_<sup>_′_</sup> , resulting in the Balanced Brier Score (BBS). Due to this final step, BBS ranges from [0, 2], with lower values indicating better calibration.\n\n![Original PDF notation](<P30_assets/math_p004_b0044.png>)"
+    },
+    {
+      "bid": "b0045",
+      "page": 4,
+      "kind": "heading",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\n### **Algorithm 1:** BBS Metric"
+    },
+    {
+      "bid": "b0046",
+      "page": 4,
+      "kind": "text",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\n**Input:** true label and predictions _D_ = _{_ ( _yi, pi_ ) _}i_<sup>_N_</sup> =1<sup>,</sup> Number of bins _M_ **Output:** BBS value"
+    },
+    {
+      "bid": "b0047",
+      "page": 4,
+      "kind": "text",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\n- **1** _c_ ˆ _←{_ max _pi}_ ;"
+    },
+    {
+      "bid": "b0048",
+      "page": 4,
+      "kind": "text",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\n**2** _B ←_ Divide _D_ into _M_ bins based on confidence ˆ _c_ ; **3** _Dbalanced ←∅_ ;"
+    },
+    {
+      "bid": "b0049",
+      "page": 4,
+      "kind": "text",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\n**4 for** _each bin Bm ∈ B_ **do** // Correct predictions set **5** _Cm ←{i ∈ Bm | y_ ˆ _i_ = _yi}_ ; // Incorrect predictions set **6** _Im ←{i ∈ Bm | y_ ˆ _i̸_ = _yi}_ ; **7** _km ←_ min( _|Cm|, |Im|_ ); // Random sampling from majority set **8** _Bm_<sup>_′←_randomSampler(</sup><sup>_C_</sup> _m_<sup>_, I_</sup> _m_<sup>_, k_</sup> _m_<sup>);</sup> **9** _Dbalanced ←Dbalanced ∪ Bm_<sup>_′_;</sup>"
+    },
+    {
+      "bid": "b0050",
+      "page": 4,
+      "kind": "text",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\n**10 end**"
+    },
+    {
+      "bid": "b0051",
+      "page": 4,
+      "kind": "text",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\n**11** _BBS ← BrierScore_ ( _Dbalanced_ ); **12 return** _BBS_ ;"
+    },
+    {
+      "bid": "b0052",
+      "page": 4,
+      "kind": "text",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\n> 1Following the ECE metric, we set the _M_ = 10."
+    },
+    {
+      "bid": "b0053",
+      "page": 5,
+      "kind": "text",
+      "section": "Algorithm 1: BBS Metric",
+      "text": "\n\nBy construction, **BBS** prevents the dominance of correct predictions from suppressing the contribution of high-confidence errors. It penalizes overconfident mistakes with the same magnitude that it rewards confident correct predictions, thereby producing a calibration estimate that remains meaningful even when model effectiveness is extremely high, as we shall see in our experiments. In other words, while traditional metrics converge toward optimistic values in such regimes, BBS continues to reveal miscalibration that is consequential in practice. Algorithm 1 summarizes the calculation procedure."
+    },
+    {
+      "bid": "b0054",
+      "page": 5,
+      "kind": "heading",
+      "section": "5 Experimental Setup",
+      "text": "\n\n## **5 Experimental Setup**"
+    },
+    {
+      "bid": "b0055",
+      "page": 5,
+      "kind": "heading",
+      "section": "5.1 Datasets",
+      "text": "\n\n### **5.1 Datasets**"
+    },
+    {
+      "bid": "b0056",
+      "page": 5,
+      "kind": "text",
+      "section": "5.1 Datasets",
+      "text": "\n\nWe evaluate our approach on 6 widely used text datasets covering different domains, sizes, and label configurations. Three datasets are binary, while the others are multi-class. Table 1 summarizes dataset statistics, including the number of instances and number of classes for each collection."
+    },
+    {
+      "bid": "b0057",
+      "page": 5,
+      "kind": "table",
+      "section": "5.1 Datasets",
+      "text": "\n\n| dataset|Size|# Classes |\n| ---|---|--- |\n| sentistrength**digg**2L|782|2 |\n| sentistrength**myspace**2L|834|2 |\n| sentistrength**bbc**2L|752|2 |\n| **ohsumed**|18,302|23 |\n| **trec**|5,952|6 |\n| **twitter**|6,997|6 |"
+    },
+    {
+      "bid": "b0058",
+      "page": 5,
+      "kind": "caption",
+      "section": "5.1 Datasets",
+      "text": "\n\nTable 1: Dataset statistics used in the experiments, including number of instances and classes.",
+      "label": "Table 1"
+    },
+    {
+      "bid": "b0059",
+      "page": 5,
+      "kind": "heading",
+      "section": "5.2 Classification Models and Fine-Tuning",
+      "text": "\n\n### **5.2 Classification Models and Fine-Tuning**"
+    },
+    {
+      "bid": "b0060",
+      "page": 5,
+      "kind": "table",
+      "section": "5.2 Classification Models and Fine-Tuning",
+      "text": "\n\n| dataset|llama3.1|gemma|Mistral|qwen3|RoBERTa|LR |\n| ---|---|---|---|---|---|--- |\n| digg|84.8(4.2)•|86.7(3.7)•|81.3(10.4)•|86.8(3.6)▲|85.8(5.1)•|63.2(7.3) |\n| myspace|89.5(3.7)•|90.4(3.8)▲|89.5(2.8)•|88.9(4.7)•|81.1(6.2)|59.0(4.3) |\n| bbc|74.1(5.7)|75.6(6.4)•|74.5(6.4)•|80.3(4.3)▲|77.9(6.3)•|48.6(2.6) |\n| ohsumed|83.2(0.8)•|83.2(0.7)•|83.1(0.7)•|84.0(1.0)▲|77.5(1.2)|71.4(1.2) |\n| trec|95.7(1.1)•|96.1(0.8)▲|95.7(1.2)•|95.8(0.9)•|95.4(0.8)•|68.0(1.9) |\n| twitter|78.9(1.8)•|79.6(1.7)▲|78.4(1.8)•|79.2(1.4)•|77.8(2.3)•|60.8(1.6) |"
+    },
+    {
+      "bid": "b0061",
+      "page": 5,
+      "kind": "caption",
+      "section": "5.2 Classification Models and Fine-Tuning",
+      "text": "\n\nTable 2: MacroF1. Numbers in () represent 95% CIs. “▲” indicates the best dataset result, “•” indicates a statistical tie, and unmarked, a statistical loss compared to the best result.",
+      "label": "Table 2"
+    },
+    {
+      "bid": "b0062",
+      "page": 5,
+      "kind": "text",
+      "section": "5.2 Classification Models and Fine-Tuning",
+      "text": "\n\nAs the SLM representative, we adopt **RoBERTa** (Liu et al., 2019), a strong and well-established baseline for TC (Cunha et al., 2025a; Zanotto et al., 2021; Fonseca et al., 2025). For LLMs, we evaluate four opensource models from distinct families: **Llama3.1** (Llama-3.1-8B) (Dubey et al., 2024), **Gemma** (gemma-7B) (Team et al., 2024), **Mistral** (Mistral-7B-v0.1) (Jiang et al., 2023), and **Qwen3** (Qwen3-8B) (Yang et al., 2025), all of which have been widely adopted in recent NLP research (Reis et al., 2024; Fonseca et al., 2025; Li et al., 2025)."
+    },
+    {
+      "bid": "b0063",
+      "page": 5,
+      "kind": "text",
+      "section": "5.2 Classification Models and Fine-Tuning",
+      "text": "\n\nTo provide a classical calibrated reference, we also include **Logistic Regression (LR)** (Wright, 1995), a model consistently shown to exhibit strong calibration properties in TC (Cunha et al., 2023a)."
+    },
+    {
+      "bid": "b0064",
+      "page": 5,
+      "kind": "text",
+      "section": "5.2 Classification Models and Fine-Tuning",
+      "text": "\n\nAll LMs are **fine-tuned** on each dataset to adapt pre-trained representations to task- and domain-specific distributions. Fine-tuning learns a task-specific fully connected classification head on top of the [CLS] representation, enabling supervised TC prediction. For LR, we use TF-IDF features as input. Before constructing the TF-IDF matrix, we remove stopwords and retain features that appear in at least two documents. We then apply L2 normalization to the resulting TF-IDF vectors (Cunha et al., 2021)."
+    },
+    {
+      "bid": "b0065",
+      "page": 5,
+      "kind": "heading",
+      "section": "5.3 Metrics and Experimental Protocol",
+      "text": "\n\n### **5.3 Metrics and Experimental Protocol**"
+    },
+    {
+      "bid": "b0066",
+      "page": 5,
+      "kind": "text",
+      "section": "5.3 Metrics and Experimental Protocol",
+      "text": "\n\nWe evaluate systems from two complementary perspectives: (1) **classification effectiveness** , and (2) **model calibration** . Effectiveness is measured using **Macro-F1** , which is appropriate in the presence of class imbalance. Calibration is assessed using calibration curves (DeGroot and Fienberg, 1983; Niculescu-Mizil and Caruana, 2005), Expected Calibration Error ( **ECE** ) (Naeini et al., 2015), Brier Score ( **BS** ) (Brier, 1950), and our proposed **Balanced Brier Score (BBS)** . Experiments were conducted on AWS using a **G6e.2xlarge** instance. Datasets were evaluated under **10-fold cross-validation** , and statistical comparisons were performed using a paired **t-test with Bonferroni correction** (Cunha et al., 2023b) to ensure robust significance assessment."
+    },
+    {
+      "bid": "b0067",
+      "page": 5,
+      "kind": "heading",
+      "section": "6 Experimental Results",
+      "text": "\n\n## **6 Experimental Results**"
+    },
+    {
+      "bid": "b0068",
+      "page": 5,
+      "kind": "heading",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\n### **6.1 RQ1: Effectiveness and Calibration**"
+    },
+    {
+      "bid": "b0069",
+      "page": 5,
+      "kind": "text",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nTo investigate **RQ1** , we jointly evaluate effectiveness (Macro-F1) and calibration using calibration curves. Table 2 reports Macro-F1 scores. As indicated by “▲” (best), “•” (statistically tied), and unmarked (inferior) cells, results reveal a clear trend: Transformer-based models consistently outperform traditional classifiers, confirming prior evidence (Fonseca et al., 2025; Cunha et al., 2025b). Logistic Regression (LR) never statistically matches SLMs or LLMs, probably due to the use of the TF-IDF purely frequentist representation. All Transformer-based models exceed 74% Macro-F1, reaching 96.1% (Gemma-7B on TREC), reinforcing their strong effectiveness. Gemma and Qwen3 are the most successful overall, each leading across three datasets, whereas"
+    },
+    {
+      "bid": "b0070",
+      "page": 6,
+      "kind": "caption",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nFigure 2: Calibration curves for Qwen3, RoBERTa, and LR on the SentistrengthMyspace2L, Ohsumed, and Twitter datasets. Consistent with Figure 1, LR maintains close alignment with the diagonal across datasets, deviating from the ideal pattern primarily on the Twitter dataset, while Transformer-based models systematically exhibit overconfidence.\n<!-- figure-asset:start -->\n![Figure 2](<P30_assets/figure_002_p006.png>)\n<!-- figure-asset:end -->",
+      "label": "Figure 2"
+    },
+    {
+      "bid": "b0071",
+      "page": 6,
+      "kind": "table",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\n| dataset|Llama3.1|Gemma|Mistral|Qwen3|RoBERTa|LR |\n| ---|---|---|---|---|---|--- |\n| |||BS||| |\n| Sentistrength digg 2L|0.19(0.05)•|0.18(0.05)•|0.21(0.07)|0.16(0.05)▲|0.21(0.07)|0.35(0.06) |\n| Sentistrength myspace 2L|0.09(0.03)•|0.09(0.03)▲|0.10(0.02)•|0.10(0.03)•|0.17(0.05)|0.22(0.02) |\n| Sentistrength bbc 2L|0.16(0.03)•|0.17(0.05)•|0.17(0.04)|0.13(0.03)▲|0.18(0.06)•|0.23(0.02) |\n| ohsumed|0.22(0.01)▲|0.23(0.01)•|0.24(0.01)|0.23(0.01)•|0.31(0.01)|0.36(0.01) |\n| trec|0.07(0.01)•|0.06(0.01)▲|0.07(0.01)•|0.06(0.01)•|0.07(0.02)•|0.49(0.01) |\n| twitter|0.17(0.01)•|0.17(0.01)▲|0.17(0.01)•|0.17(0.01)•|0.20(0.02)|0.37(0.02) |\n| ||E|CE||| |\n| Sentistrength digg 2L|0.09(0.02)•|0.09(0.02)•|0.10(0.03)|0.08(0.02)▲|0.10(0.03)|0.11(0.04)• |\n| Sentistrength myspace 2L|0.05(0.01)•|0.04(0.02)▲|0.05(0.01)•|0.05(0.02)•|0.09(0.03)|0.06(0.02)• |\n| Sentistrength bbc 2L|0.08(0.01)•|0.09(0.02)•|0.09(0.02)|0.07(0.01)▲|0.09(0.03)•|0.08(0.03)• |\n| ohsumed|0.09(0.00)▲|0.10(0.01)•|0.11(0.01)|0.10(0.01)|0.13(0.00)|0.10(0.02)• |\n| trec|0.03(0.01)•|0.03(0.01)▲|0.03(0.00)•|0.03(0.00)•|0.04(0.01)•|0.12(0.01) |\n| twitter|0.07(0.01)▲|0.07(0.01)•|0.08(0.01)|0.08(0.01)|0.09(0.01)|0.16(0.01) |\n| ||B|BS||| |\n| Sentistrength digg 2L|0.67(0.15)▲|0.84(0.07)•|0.82(0.04)•|0.73(0.18)•|0.89(0.10)|0.68(0.04)• |\n| Sentistrength myspace 2L|0.71(0.14)•|0.79(0.12)|0.82(0.09)|0.79(0.12)|0.95(0.06)|0.62(0.13)▲ |\n| Sentistrength bbc 2L|0.70(0.09)•|0.84(0.05)|0.88(0.08)|0.77(0.08)•|0.92(0.06)|0.66(0.14)▲ |\n| ohsumed|0.87(0.01)|0.88(0.01)|0.91(0.00)|0.91(0.01)|0.91(0.01)|0.79(0.02)▲ |\n| trec|0.88(0.02)|0.90(0.03)|0.89(0.03)|0.89(0.04)|0.94(0.02)|0.68(0.01)▲ |\n| twitter|0.87(0.01)▲|0.90(0.01)|0.91(0.01)|0.92(0.01)|0.92(0.02)|0.89(0.01) |"
+    },
+    {
+      "bid": "b0072",
+      "page": 6,
+      "kind": "caption",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nTable 3: BS, ECE, and BBS results for all models. While traditional metrics (BS and ECE) consistently suggest that Transformer-based models are better calibrated than LR, BBS reverses this ranking in most datasets, revealing that LR is in fact the best-calibrated model. This contradiction exposes the dominance bias of traditional metrics in high-effectiveness regimes (RQ2) and demonstrates that BBS provides a more faithful calibration assessment (RQ3). Numbers in parentheses represent 95% confidence intervals. “▲” indicates the best dataset result, “•” indicates a statistical tie, and unmarked, a statistical loss compared to the best result.",
+      "label": "Table 3"
+    },
+    {
+      "bid": "b0073",
+      "page": 6,
+      "kind": "text",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nMistral remains statistically competitive across all scenarios. Even RoBERTa and Llama, which underperform statistically in only two and one datasets, still substantially outperform traditional baselines. In short, **Transformers establish a remarkably high standard of effectiveness** ."
+    },
+    {
+      "bid": "b0074",
+      "page": 6,
+      "kind": "text",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nCalibration results, however, tell a different story. Figures 1 and 2 present representative calibration curves for Qwen, RoBERTa, and LR across Sentistrength Digg 2L (Figure 1) and Sentistrength"
+    },
+    {
+      "bid": "b0075",
+      "page": 6,
+      "kind": "text",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nMyspace 2L, Ohsumed, and Twitter (Figure 2); full results appear in Appendix A. Ideally, empirical accuracy (“Predicted”) should match expected accuracy (“Expected”) across confidence bins. LR closely approximates this behavior in Sentistrength Digg 2L and Myspace 2L, deviating mainly in Twitter, reinforcing prior findings that LR is generally very well calibrated (Cunha et al., 2023a)."
+    },
+    {
+      "bid": "b0076",
+      "page": 6,
+      "kind": "text",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nIn stark contrast, **SLMs and LLMs systematically deviate from ideal calibration** . Except"
+    },
+    {
+      "bid": "b0077",
+      "page": 7,
+      "kind": "table",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\n| dtt||qwen3-8B|||roberta|||LR| |\n| ---|---|---|---|---|---|---|---|---|--- |\n| aase|BS|BS Correct|BS Error|BS|BS Correct|BS Error|BS|BS Correct|BS Error |\n| Sentistrength digg 2L|0.16(0.05)|0.01(0.00)|1.49(0.19)|0.21(0.07)|0.00(0.00)|1.87(0.07)|0.35(0.06)|0.09(0.01)|1.22(0.13) |\n| Sentistrength myspace 2L|0.10(0.03)|0.01(0.00)|1.67(0.10)|0.17(0.05)|0.00(0.00)|1.94(0.04)|0.22(0.02)|0.04(0.01)|1.25(0.09) |\n| Sentistrength bbc 2L|0.13(0.03)|0.01(0.00)|1.57(0.13)|0.18(0.06)|0.00(0.00)|1.90(0.10)|0.23(0.02)|0.03(0.01)|1.50(0.09) |\n| ohsumed|0.23(0.01)|0.01(0.00)|1.73(0.02)|0.31(0.01)|0.01(0.00)|1.69(0.03)|0.36(0.01)|0.05(0.01)|1.37(0.05) |\n| trec|0.06(0.01)|0.00(0.00)|1.71(0.11)|0.07(0.02)|0.00(0.00)|1.83(0.05)|0.49(0.01)|0.26(0.01)|0.95(0.02) |\n| twitter|0.17(0.01)|0.00(0.00)|1.73(0.05)|0.20(0.02)|0.00(0.00)|1.74(0.03)|0.37(0.02)|0.01(0.00)|1.63(0.04) |"
+    },
+    {
+      "bid": "b0078",
+      "page": 7,
+      "kind": "caption",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nTable 4: BS, BS Correct, and BS Error results. BS Correct refers to the BS calculated only on correctly predicted instances; BS Error refers to the BS calculated only on misclassified instances. Numbers in parentheses are 95% confidence intervals. Transformer-based models show near-perfect calibration on correct predictions but overconfidence on errors, whereas LR exhibits a smaller and more balanced gap between the two.",
+      "label": "Table 4"
+    },
+    {
+      "bid": "b0079",
+      "page": 7,
+      "kind": "text",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nfor the highest-confidence bin [0 _._ 9 _,_ 1 _._ 0), observed accuracy is consistently lower than predicted confidence, revealing pervasive overconfidence. This is especially evident for RoBERTa in Sentistrength Myspace 2L (Figure 2(b)), where predictions collapse almost entirely into the highest-confidence bin while still making errors. Moreover, calibration gaps tend to be larger for SLMs than for LLMs, indicating even weaker reliability despite strong effectiveness."
+    },
+    {
+      "bid": "b0080",
+      "page": 7,
+      "kind": "text",
+      "section": "6.1 RQ1: Effectiveness and Calibration",
+      "text": "\n\nIn sum, answering **RQ1** , Transformer-based models deliver excellent effectiveness but poor calibration, creating a clear trade-off: despite achieving SOTA Macro-F1, their probability estimates are unreliable compared to traditional models such as LR. **This misalignment between confidence and correctness exposes a critical reliability limitation of modern Transformer-based TC systems** ."
+    },
+    {
+      "bid": "b0081",
+      "page": 7,
+      "kind": "heading",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\n### **6.2 RQ2: Traditional Calibration Metrics**"
+    },
+    {
+      "bid": "b0082",
+      "page": 7,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\nWhile calibration curves clearly reveal overconfidence, we now examine whether standard metrics capture this behavior. Table 3 reports ECE, BS, and BBS for all classifiers (BBS analyzed in Section 6.3). When examining Brier Score (recall that for all calibration metrics, the lower the value, the more calibrated), results initially appear consistent with earlier findings: **LLMs seem more calibrated than SLMs** , as Llama3.1, Gemma, Mistral, and Qwen3 consistently achieve lower BS values than RoBERTa. However, a more surprising and concerning pattern emerges. Contrary to the calibration curves in Section 6.1, **BS suggests that LR is actually worse calibrated than all Transformer-based models** , despite visually appearing the most reliable one. This contradiction becomes evident in datasets such as Sentistrength Myspace 2L (Figure 2(a–c)), where LR closely follows the ideal curve while Transformers clearly do not – yet BS still favors them. A similar mismatch is observed with ECE: Transformer models achieve excellent ECE scores,"
+    },
+    {
+      "bid": "b0083",
+      "page": 7,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\nwith LLMs obtaining the best calibration results across all datasets, outperforming LR or remaining statistically equivalent to it in every dataset. Despite matching the best results in only 2 datasets, SLMs achieve extremely low ECE values, with the worst recorded value being 0.13 (ohsumed dataset), which can still be considered very good calibration. Taken together, ECE and BS convey a misleading message that **highly effective Transformers are well calibrated** , in direct contradiction with calibration curve evidence, strongly suggesting that **traditional metrics systematically mask severe overconfidence in high-effectiveness regimes** ."
+    },
+    {
+      "bid": "b0084",
+      "page": 7,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\nTo explain this discrepancy, we decompose BS into contributions from correct (BS Correct) and incorrect (BS Error) predictions. Results in Table 4<sup>2</sup> reveal a consistent pattern: Transformer-based models show **near-perfect calibration on correct predictions** (BS between 0.0 and 0.1), but calibration collapses on errors, where BS often exceeds 1.49 and reaches 1.94<sup>3</sup> , indicating **extreme overconfidence when wrong** . In other words, they are confidently right, but also confidently wrong. LR behaves more evenly: although still poor on errors, its BS never reaches such extremes, and the gap between BS Correct and BS Error is notably smaller."
+    },
+    {
+      "bid": "b0085",
+      "page": 7,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\nConfidence histograms in Figures 1 (d–f) and 3<sup>4</sup> reinforce this interpretation. Transformer probabilities concentrate almost entirely in the highestconfidence bin (> 0.9). Thus, BS and ECE appear excellent because most predictions are both confident and correct. However, when errors occur, they do so with very high confidence, a behavior that reveals severe overconfidence and poor calibration."
+    },
+    {
+      "bid": "b0086",
+      "page": 7,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\nTable 5 reports ECE and BS after removing predictions with confidence exceeding 0.9. In this scenario, Transformer models exhibit substantially worse calibration than suggested by traditional"
+    },
+    {
+      "bid": "b0087",
+      "page": 7,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\n> 2For space reasons, we report Qwen3, RoBERTa, and LR. Full results appear in Appendix B."
+    },
+    {
+      "bid": "b0088",
+      "page": 7,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\n> 3BS ranges in [0,2] (Brier, 1950)."
+    },
+    {
+      "bid": "b0089",
+      "page": 7,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\n> 4Full histograms in Appendix A"
+    },
+    {
+      "bid": "b0090",
+      "page": 8,
+      "kind": "caption",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\nFigure 3: Confidence histograms for Qwen3, RoBERTa, and LR on the SentistrengthMyspace2L, Ohsumed, and Twitter datasets. Transformer-based models concentrate more than 90% of their predictions in the highest confidence interval, while LR distributes predictions more uniformly across the entire confidence spectrum.\n<!-- figure-asset:start -->\n![Figure 3](<P30_assets/figure_003_p008.png>)\n<!-- figure-asset:end -->",
+      "label": "Figure 3"
+    },
+    {
+      "bid": "b0091",
+      "page": 8,
+      "kind": "text",
+      "section": "6.2 RQ2: Traditional Calibration Metrics",
+      "text": "\n\nmetrics. In the case of BS, values that previously ranged around 0.10 and at most 0.31 now reach a minimum of 0.44. ECE displays similar behavior, with values that did not exceed 0.13 rising to above 0.20. LR, in turn, also deteriorates, but with a noticeably smaller variation: the average ECE increases from 0.10 to 0.15, remaining more closely aligned with the calibration curves presented earlier. In summary, answering **RQ2** , the evidence indicates traditional metrics are dominated by well-calibrated correct predictions and fail to expose catastrophic miscalibration on errors. Our results suggest that current calibration practices may systematically underestimate miscalibration, particularly in modern NLP systems."
+    },
+    {
+      "bid": "b0092",
+      "page": 8,
+      "kind": "heading",
+      "section": "6.3 RQ3: BBS",
+      "text": "\n\n### **6.3 RQ3: BBS**"
+    },
+    {
+      "bid": "b0093",
+      "page": 8,
+      "kind": "text",
+      "section": "6.3 RQ3: BBS",
+      "text": "\n\nTo answer **RQ3** , we revisit the BBS results presented in Table 3. Upon applying the BBS, we observe a contrast with respect to traditional metrics. While BS and ECE suggest that Transformers are better calibrated than Logistic Regression (LR), the BBS reveals the opposite reality. As demonstrated in Table 3, LR achieves the best BBS values on four out of six datasets (myspace, bbc, ohsumed, and trec), consistently outperforming Transformer-based models in terms of calibration. The only exceptions occur on the Sentistrength digg 2L dataset, where Llama3.1 obtains the best result but is statistically tied with LR, and on"
+    },
+    {
+      "bid": "b0094",
+      "page": 8,
+      "kind": "text",
+      "section": "6.3 RQ3: BBS",
+      "text": "\n\nthe Twitter dataset, where the calibration curves (Figure 2 (i)) had already indicated that LR did not exhibit good calibration. Focusing on the LLM results, we observe that Llama3.1 emerges as the most calibrated Transformer model, achieving the best result on 2 datasets (digg and Twitter) and being statistically comparable to the best result on 2 others (myspace and bbc)."
+    },
+    {
+      "bid": "b0095",
+      "page": 8,
+      "kind": "text",
+      "section": "6.3 RQ3: BBS",
+      "text": "\n\nConversely, BBS reinforces the observation that **SLMs are less calibrated than LLMs** , with RoBERTa yielding the worst results in four of the six datasets and statistically tying for the worst in the remaining two. This finding may have important practical consequences, as recent work shows that, in TC, fine-tuned SLMs often offer a better cost–effectiveness trade-off than LLMs in zero-shot, in-context, or fine-tuned settings (Cunha et al., 2025b; Bucher and Martini, 2024). If LLMs consistently provide better-calibrated confidence than SLMs, model choice should weigh not only effectiveness and inference cost, but also uncertainty quality. In risk-sensitive contexts, even modest calibration gains can materially improve thresholding, abstention, and human-in-the-loop decisions. In contrast, an overconfident SLM can be operationally risky despite strong Macro-F1, since confidence-driven policies may amplify its errors. Overall, our findings motivate viewing SLM– LLM selection as a three-way trade-off among effectiveness, efficiency, and calibrated confidence."
+    },
+    {
+      "bid": "b0096",
+      "page": 9,
+      "kind": "table",
+      "section": "6.3 RQ3: BBS",
+      "text": "\n\n| dataset|Llama3.1|Gemma|Mistral|Qwen3|RoBERTa|LR |\n| ---|---|---|---|---|---|--- |\n| ||BS|<90||| |\n| Sentistrength digg 2L|0.48(0.13)•|0.61(0.19)|0.51(0.10)•|0.51(0.11)•|0.58(0.36)•|0.42(0.06)▲ |\n| Sentistrength myspace 2L|0.55(0.29)•|-|0.42(0.21)•|0.52(0.23)•|-|0.39(0.06)▲ |\n| Sentistrength bbc 2L|0.45(0.09)•|0.43(0.19)•|0.65(0.25)|0.56(0.17)|-|0.35(0.07)▲ |\n| ohsumed|0.70(0.03)|0.74(0.04)|0.76(0.03)|0.78(0.04)|0.82(0.04)|0.66(0.03)▲ |\n| trec|0.58(0.08)•|0.57(0.10)•|0.59(0.15)•|0.63(0.12)•|0.70(0.14)|0.52(0.01)▲ |\n| twitter|0.70(0.07)▲|0.70(0.07)•|0.78(0.07)•|0.74(0.11)•|0.83(0.08)•|0.86(0.04) |\n| ||ECE|<90||| |\n| Sentistrength digg 2L|0.23(0.08)|0.36(0.06)|0.29(0.10)|0.32(0.08)|0.42(0.17)|0.13(0.06)▲ |\n| Sentistrength myspace 2L|0.34(0.15)|-|0.34(0.11)|0.33(0.16)|-|0.12(0.05)▲ |\n| Sentistrength bbc 2L|0.22(0.05)|0.30(0.12)|0.40(0.15)|0.39(0.09)|-|0.12(0.06)▲ |\n| ohsumed|0.21(0.03)|0.24(0.03)|0.27(0.02)|0.28(0.03)|0.27(0.03)|0.13(0.03)▲ |\n| trec|0.24(0.05)|0.23(0.06)|0.31(0.07)|0.30(0.09)|0.36(0.07)|0.13(0.01)▲ |\n| twitter|0.25(0.06)•|0.23(0.05)▲|0.30(0.04)|0.30(0.07)•|0.33(0.07)|0.32(0.04) |"
+    },
+    {
+      "bid": "b0097",
+      "page": 9,
+      "kind": "caption",
+      "section": "6.3 RQ3: BBS",
+      "text": "\n\nTable 5: BS and ECE results when excluding instances with confidence exceeding 90%. Once high-confidence correct predictions are removed, Transformer-based models exhibit worse calibration than reported by metrics computed on the full data, while LR aligns more closely with the evidence from the calibration curve. Numbers in parentheses represent 95% CIs. Cells with ’-’ indicate that, for one or more folds, the classifier produced no predictions with confidence levels below 90%. “▲” indicates the best dataset result, “•” indicates a statistical tie, and unmarked, a statistical loss compared to the best result.",
+      "label": "Table 5"
+    },
+    {
+      "bid": "b0098",
+      "page": 9,
+      "kind": "text",
+      "section": "6.3 RQ3: BBS",
+      "text": "\n\nIn summary, by balancing correct and incorrect predictions in its computation, BBS prevents high effectiveness from masking severe miscalibration on errors, as can occur with traditional metrics. As a result, BBS characterizes calibration more faithfully in the high-effectiveness regime typical of SLMs and LLMs."
+    },
+    {
+      "bid": "b0099",
+      "page": 9,
+      "kind": "heading",
+      "section": "6.4 BBS Responsiveness to Recalibration",
+      "text": "\n\n### **6.4 BBS Responsiveness to Recalibration**"
+    },
+    {
+      "bid": "b0100",
+      "page": 9,
+      "kind": "table",
+      "section": "6.4 BBS Responsiveness to Recalibration",
+      "text": "\n\n| dataset|llama3.1|gemma|Mistral|qwen3|RoBERTa|LR |\n| ---|---|---|---|---|---|--- |\n| digg|0.47(0.2)|0.47(0.2)|0.43(0.2)|0.43(0.2)|0.63(0.2)|0.59(0.0) |\n| myspace|0.48(0.2)|0.56(0.2)|0.59(0.1)|0.42(0.2)|0.77(0.1)|0.60(0.1) |\n| bbc|0.47(0.1)|0.57(0.2)|0.58(0.1)|0.66(0.1)|0.73(0.2)|0.57(0.2) |\n| ohsumed|0.75(0.0)|0.75(0.0)|0.75(0.0)|0.75(0.0)|0.80(0.0)|0.73(0.0) |\n| trec|0.77(0.0)|0.75(0.1)|0.76(0.0)|0.77(0.1)|0.88(0.0)|0.67(0.0) |\n| twitter|0.72(0.0)|0.73(0.0)|0.73(0.0)|0.74(0.0)|0.80(0.0)|0.70(0.0) |"
+    },
+    {
+      "bid": "b0101",
+      "page": 9,
+      "kind": "caption",
+      "section": "6.4 BBS Responsiveness to Recalibration",
+      "text": "\n\nTable 6: Models’ BBS when applying Temperature Scaling calibration. Calibration systematically reduces BBS values, confirming that the metric is responsive to genuine improvements in reliability. Numbers in parentheses represent 95% CIs.",
+      "label": "Table 6"
+    },
+    {
+      "bid": "b0102",
+      "page": 9,
+      "kind": "text",
+      "section": "6.4 BBS Responsiveness to Recalibration",
+      "text": "\n\nWe further assess BBS robustness by examining its sensitivity to mitigation strategies. Specifically, we apply post-hoc recalibration via Temperature Scaling (Guo et al., 2017), chosen for its consistent calibration improvements in Transformer-based models (Guo et al., 2017), as discussed in Section 2. Results show that recalibration systematically reduces BBS values, with an average decrease of 17p.p.. In the best-case scenario, this reduction reaches 39 p.p., observed for Mistral on the _digg_ dataset, where BBS drops from 0.82 to 0.43. This confirms that the metric is responsive to genuine improvements in reliability. However, even after correction, BBS indicates that high-effectiveness Transformers often fail to match the calibration stability of LR. This reinforces the utility of BBS: unlike traditional metrics that can be dominated by accuracy, BBS distinguishes truly well-calibrated"
+    },
+    {
+      "bid": "b0103",
+      "page": 9,
+      "kind": "text",
+      "section": "6.4 BBS Responsiveness to Recalibration",
+      "text": "\n\nmodels from those whose confidence estimates remain unreliable despite strong performance."
+    },
+    {
+      "bid": "b0104",
+      "page": 9,
+      "kind": "heading",
+      "section": "7 Conclusions and Future Work",
+      "text": "\n\n## **7 Conclusions and Future Work**"
+    },
+    {
+      "bid": "b0105",
+      "page": 9,
+      "kind": "text",
+      "section": "7 Conclusions and Future Work",
+      "text": "\n\nIn this paper, we presented a comprehensive calibration study of Transformer-based text classification models, showing that, despite strong effectiveness, both SLMs and LLMs remain markedly overconfident. We also showed that widely used metrics such as ECE and Brier Score fail to capture this behavior in high-effectiveness regimes, often contradicting calibration curves and misleadingly suggesting good calibration. To address this limitation, we proposed the Balanced Brier Score (BBS), which balances contributions from correct and incorrect predictions and remains informative even under strong confidence concentration. BBS aligns with qualitative evidence and provides a more faithful calibration assessment for modern Transformer-based TC models. Future work includes extending BBS to broader NLP tasks and integrating it into confidence-aware decision pipelines. We also plan to investigate further the effectiveness–efficiency–calibration trade-off between SLMs and LLMs, and to evaluate new calibration methods using our proposed metric. This highlights the need to rethink how confidence is evaluated in modern NLP systems."
+    },
+    {
+      "bid": "b0106",
+      "page": 9,
+      "kind": "heading",
+      "section": "Acknowledgements",
+      "text": "\n\n## **Acknowledgements**"
+    },
+    {
+      "bid": "b0107",
+      "page": 9,
+      "kind": "text",
+      "section": "Acknowledgements",
+      "text": "\n\nThis work was supported by CNPq, CAPES, Instituto Nacional de Ciência e Tecnologia em Inteligência Artificial Responsável para Linguística Computacional, Tratamento e Disseminação de Informação (INCT-TILDIAR, grant no. 408490/20241), FAPEMIG, AWS, Google, NVIDIA, CIIASaúde, and FAPESP."
+    },
+    {
+      "bid": "b0108",
+      "page": 10,
+      "kind": "heading",
+      "section": "Limitations",
+      "text": "\n\n## **Limitations**"
+    },
+    {
+      "bid": "b0109",
+      "page": 10,
+      "kind": "text",
+      "section": "Limitations",
+      "text": "\n\nDespite these contributions, our study has limitations. First, due to resource constraints, our experimental evaluation focused on LLMs in the 7–8B parameter range (Llama-3.1-8B, Gemma-7B, Mistral-7B, and Qwen3-8B). Although larger models are also expected to achieve high effectiveness, it would be valuable to analyze how calibration varies with model size (i.e., number of parameters)."
+    },
+    {
+      "bid": "b0110",
+      "page": 10,
+      "kind": "text",
+      "section": "Limitations",
+      "text": "\n\nSecond, the proposed Balanced Brier Score and our analyses are restricted to Text Classification. While TC is a fundamental NLP task, we did not evaluate the applicability or behavior of BBS in open-ended generation, complex reasoning, question answering, or other settings. Extending BBS to tasks where “correct” and “incorrect” are less binary than in classification requires further investigation, which we leave for future work."
+    },
+    {
+      "bid": "b0111",
+      "page": 10,
+      "kind": "heading",
+      "section": "References",
+      "text": "\n\n## **References**"
+    },
+    {
+      "bid": "b0112",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Glenn W Brier. 1950. Verification of forecasts expressed in terms of probability. _Monthly weather review_ , 78(1):1–3."
+    },
+    {
+      "bid": "b0113",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Martin Juan José Bucher and Marco Martini. 2024. Fine-tuned ‘small’ llms (still) significantly outperform zero-shot generative ai models in text classification. _arXiv_ ."
+    },
+    {
+      "bid": "b0114",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Muthu Chidambaram, Holden Lee, Colin McSwiggen, and Semon Rezchikov. 2024. How flawed is ece? an analysis via logit smoothing. In _Proceedings of the 41st International Conference on Machine Learning_ , ICML’24. JMLR.org."
+    },
+    {
+      "bid": "b0115",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Washington Cunha, Celso França, Guilherme Fonseca, Leonardo Rocha, and Marcos André Gonçalves. 2023a. An effective, efficient, and scalable confidence-based instance selection framework for transformer-based text classification. In _the 46th ACM SIGIR_ ."
+    },
+    {
+      "bid": "b0116",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Washington Cunha, Vítor Mangaravite, Christian Gomes, Sérgio Canuto, Felipe Viegas, Celso França, Martins, Jussara M Almeida, et al. 2021. On the costeffectiveness of neural and non-neural approaches and representations for text classification: A comprehensive comparative study. _IP&M_ ."
+    },
+    {
+      "bid": "b0117",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Washington Cunha, Leonardo Rocha, and Marcos André Gonçalves. 2025a. A thorough benchmark of automatic text classification: From traditional approaches to large language models. _arXiv preprint arXiv:2504.01930_ ."
+    },
+    {
+      "bid": "b0118",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Washington Cunha, Leonardo Rocha, and Marcos André Gonçalves. 2025b. A thorough benchmark of"
+    },
+    {
+      "bid": "b0119",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\nautomatic text classification: From traditional approaches to large language models. _arXiv preprint arXiv:2504.01930_ ."
+    },
+    {
+      "bid": "b0120",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Washington Cunha, Felipe Viegas, Celso França, Thierson Rosa, Leonardo Rocha, and Marcos André Gonçalves. 2023b. A comparative survey of instance selection methods applied to nonneural and transformer-based text classification. _ACM CSUR_ ."
+    },
+    {
+      "bid": "b0121",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Thomas Davidson, Dana Warmsley, Michael Macy, and Ingmar Weber. 2017. Automated hate speech detection and the problem of offensive language. In _Proceedings of the international AAAI conference on web and social media_ , volume 11, pages 512–515."
+    },
+    {
+      "bid": "b0122",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Rodrigo de Oliveira, Matthew Garber, James M Gwinnutt, Emaan Rashidi, Jwu-Hsuan Hwang, William Gilmour, Jay Nanavati, Khaldoun Zine El Abidine, and Christina DeFilippo Mack. 2025. A study of calibration as a measurement of trustworthiness of large language models in biomedical natural language processing. _JAMIA open_ , 8(4):ooaf058."
+    },
+    {
+      "bid": "b0123",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Morris H DeGroot and Stephen E Fienberg. 1983. The comparison and evaluation of forecasters. _Journal of the Royal Statistical Society: Series D (The Statistician)_ , 32(1-2):12–22."
+    },
+    {
+      "bid": "b0124",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Shrey Desai and Greg Durrett. 2020. Calibration of pre-trained transformers. _arXiv preprint arXiv:2003.07892_ ."
+    },
+    {
+      "bid": "b0125",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2018. Bert: Pre-training of deep bidirectional transformers for language understanding. _arXiv preprint arXiv:1810.04805_ ."
+    },
+    {
+      "bid": "b0126",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. 2024. The llama 3 herd of models. _arXiv preprint arXiv:2407.21783_ ."
+    },
+    {
+      "bid": "b0127",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Guilherme Fonseca, Washington Cunha, Gabriel Prenassi, Marcos André Gonçalves, and Leonardo Chaves Dutra Da Rocha. 2025. Instance-selectioninspired undersampling strategies for bias reduction in small and large language models for binary text classification. In _Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)_ , pages 9323–9340."
+    },
+    {
+      "bid": "b0128",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q Weinberger. 2017. On calibration of modern neural networks. In _International conference on machine learning_ , pages 1321–1330. PMLR."
+    },
+    {
+      "bid": "b0129",
+      "page": 10,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, Lélio Renard Lavaud, Marie-Anne Lachaux, Pierre Stock, Teven Le Scao, Thibaut Lavril, Thomas Wang, Timothée Lacroix, and William El Sayed. 2023. Mistral 7b."
+    },
+    {
+      "bid": "b0130",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Meelis Kull, Miquel Perello Nieto, Markus Kängsepp, Telmo Silva Filho, Hao Song, and Peter Flach. 2019. Beyond temperature scaling: Obtaining wellcalibrated multi-class probabilities with dirichlet calibration. _Advances in neural information processing systems_ , 32."
+    },
+    {
+      "bid": "b0131",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Ananya Kumar, Percy S Liang, and Tengyu Ma. 2019. Verified uncertainty calibration. _Advances in neural information processing systems_ , 32."
+    },
+    {
+      "bid": "b0132",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Chengzu Li, Han Zhou, Goran Glavaš, Anna Korhonen, and Ivan Vuli´c. 2025. Large language models are miscalibrated in-context learners. In _Findings of the Association for Computational Linguistics: ACL 2025_ , pages 11575–11596."
+    },
+    {
+      "bid": "b0133",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Xiaoou Liu, Tiejin Chen, Longchao Da, Chacha Chen, Zhen Lin, and Hua Wei. 2025. Uncertainty quantification and confidence calibration in large language models: A survey. In _Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 2_ , pages 6107–6117."
+    },
+    {
+      "bid": "b0134",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettlemoyer, and Veselin Stoyanov. 2019. Roberta: A robustly optimized bert pretraining approach. _arXiv preprint arXiv:1907.11692_ ."
+    },
+    {
+      "bid": "b0135",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Qing Lyu, Kumar Shridhar, Chaitanya Malaviya, Li Zhang, Yanai Elazar, Niket Tandon, Marianna Apidianaki, Mrinmaya Sachan, and Chris CallisonBurch. 2025. Calibrating large language models with sample consistency. In _Proceedings of the AAAI Conference on Artificial Intelligence_ , volume 39, pages 19260–19268."
+    },
+    {
+      "bid": "b0136",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Mahdi Pakdaman Naeini, Gregory Cooper, and Milos Hauskrecht. 2015. Obtaining well calibrated probabilities using bayesian binning. In _Proceedings of the AAAI conference on artificial intelligence_ , volume 29."
+    },
+    {
+      "bid": "b0137",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Alexandru Niculescu-Mizil and Rich Caruana. 2005. Predicting good probabilities with supervised learning. In _Proceedings of the 22nd international conference on Machine learning_ , pages 625–632."
+    },
+    {
+      "bid": "b0138",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Jeremy Nixon, Michael W Dusenberry, Linchuan Zhang, Ghassen Jerfel, and Dustin Tran. 2019. Measuring calibration in deep learning. In _CVPR workshops_ , volume 2."
+    },
+    {
+      "bid": "b0139",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- John Platt et al. 1999. Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. _Advances in large margin classifiers_ , 10(3):61–74."
+    },
+    {
+      "bid": "b0140",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Filipe N Ribeiro, Matheus Araújo, Pollyanna Gonçalves, Marcos André Gonçalves, and Fabrício Benevenuto. 2016. Sentibench-a benchmark comparison of stateof-the-practice sentiment analysis methods. _EPJ DS_ ."
+    },
+    {
+      "bid": "b0141",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Ola Shorinwa, Zhiting Mei, Justin Lidard, Allen Z Ren, and Anirudha Majumdar. 2025. A survey on uncertainty quantification of large language models: Taxonomy, open research challenges, and future directions. _ACM Computing Surveys_ ."
+    },
+    {
+      "bid": "b0142",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Gemma Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya Pathak, Laurent Sifre, Morgane Rivière, Mihir Sanjay Kale, Juliette Love, et al. 2024. Gemma: Open models based on gemini research and technology. _arXiv preprint arXiv:2403.08295_ ."
+    },
+    {
+      "bid": "b0143",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Katherine Tian, Eric Mitchell, Allan Zhou, Archit Sharma, Rafael Rafailov, Huaxiu Yao, Chelsea Finn, and Christopher D Manning. 2023. Just ask for calibration: Strategies for eliciting calibrated confidence scores from language models fine-tuned with human feedback. In _The 2023 Conference on Empirical Methods in Natural Language Processing_ ."
+    },
+    {
+      "bid": "b0144",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Dennis Ulmer, Martin Gubri, Hwaran Lee, Sangdoo Yun, and Seong Oh. 2024. Calibrating large language models using their generations only. In _Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)_ , pages 15440–15459."
+    },
+    {
+      "bid": "b0145",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. _Advances in neural information processing systems_ ."
+    },
+    {
+      "bid": "b0146",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Raymond E Wright. 1995. Logistic regression."
+    },
+    {
+      "bid": "b0147",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Yuxin Xiao, Paul Pu Liang, Umang Bhatt, Willie Neiswanger, Ruslan Salakhutdinov, and LouisPhilippe Morency. 2022. Uncertainty quantification with pre-trained language models: A large-scale empirical analysis. _arXiv preprint arXiv:2210.04714_ ."
+    },
+    {
+      "bid": "b0148",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. 2025. Qwen3 technical report. _arXiv preprint arXiv:2505.09388_ ."
+    },
+    {
+      "bid": "b0149",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Bruna Stella Zanotto, Ana Paula Beck da Silva Etges, Renata Ruschel, Washington Luiz, et al. 2021. Stroke outcome measurements from electronic medical records: cross-sectional study on the effectiveness of neural and nonneural classifiers. _JMIR Med. Infor._"
+    },
+    {
+      "bid": "b0150",
+      "page": 11,
+      "kind": "text",
+      "section": "References",
+      "text": "\n\n- Zilma Silveira Nogueira Reis, Adriana Silvina Pagano, Isaias Jose Ramos de Oliveira, Cristiane dos Santos Dias, et al. 2024. Evaluating large language model–supported instructions for medication use: First steps toward a comprehensive model. _Mayo Clinic Proceedings: Digital Health_ , 2(4):632–644."
+    },
+    {
+      "bid": "b0151",
+      "page": 12,
+      "kind": "table",
+      "section": "References",
+      "text": "\n\n| dtt||llama3.1-8B|||gemma-7b||M|istral-7B-v0|.1 |\n| ---|---|---|---|---|---|---|---|---|--- |\n| aase|BS|BS Acerto|BS Erro|BS|BS Acerto|BS Erro|BS|BS Acerto|BS Erro |\n| Sentistrength digg 2L|0.19(0.05)|0.02(0.00)|1.49(0.12)|0.18(0.05)|0.01(0.00)|1.65(0.12)|0.21(0.07)|0.01(0.01)|1.58(0.14) |\n| Sentistrength myspace 2L|0.09(0.03)|0.01(0.00)|1.65(0.15)|0.09(0.03)|0.00(0.00)|1.74(0.18)|0.10(0.02)|0.00(0.00)|1.81(0.12) |\n| Sentistrength bbc 2L|0.16(0.03)|0.02(0.01)|1.47(0.15)|0.17(0.05)|0.01(0.00)|1.73(0.13)|0.17(0.04)|0.01(0.00)|1.81(0.05) |\n| ohsumed|0.22(0.01)|0.01(0.00)|1.62(0.03)|0.23(0.01)|0.01(0.00)|1.65(0.03)|0.24(0.01)|0.01(0.00)|1.72(0.01) |\n| trec|0.07(0.01)|0.00(0.00)|1.67(0.06)|0.06(0.01)|0.00(0.00)|1.74(0.05)|0.07(0.01)|0.00(0.00)|1.78(0.04) |\n| twitter|0.17(0.01)|0.01(0.00)|1.63(0.02)|0.17(0.01)|0.01(0.00)|1.70(0.04)|0.17(0.01)|0.01(0.00)|1.70(0.03) |"
+    },
+    {
+      "bid": "b0152",
+      "page": 12,
+      "kind": "caption",
+      "section": "References",
+      "text": "\n\nTable 7: BS, BS Correct, and BS Error model results. BS Correct refers to the BS calculated only on correctly predicted instances, while BS Error refers to the BS calculated only on misclassified instances. Numbers in parentheses represent 95% CIs. Results mirror those reported in Table 4: all LLMs exhibit near-perfect calibration on correct predictions but severe overconfidence on errors, confirming that the dominance bias observed in traditional metrics is consistent across all evaluated Transformer-based models.",
+      "label": "Table 7"
+    },
+    {
+      "bid": "b0153",
+      "page": 12,
+      "kind": "caption",
+      "section": "References",
+      "text": "\n\nFigure 4: Calibration curves for all models across all datasets. \"Expected\" denotes the ideal calibration line, where confidence equals empirical accuracy, and \"Predicted\" corresponds to the observed empirical accuracy within each confidence interval, a well-calibrated model should have both lines closely aligned.\n<!-- figure-asset:start -->\n![Figure 4](<P30_assets/figure_004_p012.png>)\n<!-- figure-asset:end -->",
+      "label": "Figure 4"
+    },
+    {
+      "bid": "b0154",
+      "page": 12,
+      "kind": "heading",
+      "section": "A Calibration curves and Confidence B BS decomposition histograms",
+      "text": "\n\n## **A Calibration curves and Confidence B BS decomposition histograms**"
+    },
+    {
+      "bid": "b0155",
+      "page": 12,
+      "kind": "text",
+      "section": "A Calibration curves and Confidence B BS decomposition histograms",
+      "text": "\n\nFigures 4 and 5 present, respectively, the calibration curves and confidence histograms for all models across all datasets. These results are omitted from the main text due to space constraints. The same patterns reported in Sections 6.1 and 6.2 are observed here: Transformer models display calibration curves consistent with poor calibration, and their histograms show that over 80% of predictions are made with confidence above 0.9."
+    },
+    {
+      "bid": "b0156",
+      "page": 12,
+      "kind": "text",
+      "section": "A Calibration curves and Confidence B BS decomposition histograms",
+      "text": "\n\nTable 7 reports the BS, BS correct, and BS error results for the Llama 3.1, Gemma, and Mistral classifiers, which are omitted from the main text due to space constraints. The conclusions drawn in Section 6.2 for Table 4 also apply here. Specifically, LLMs exhibit near-perfect calibration on correct predictions (BS correct) but very poor calibration on errors (BS error), indicating systematic overconfidence: the models consistently assign high confidence even to incorrectly classified instances."
+    },
+    {
+      "bid": "b0157",
+      "page": 13,
+      "kind": "caption",
+      "section": "A Calibration curves and Confidence B BS decomposition histograms",
+      "text": "\n\nFigure 5: Confidence histograms for all models across all datasets. Each bar represents the proportion of predictions falling within a given confidence bin.\n<!-- figure-asset:start -->\n![Figure 5](<P30_assets/figure_005_p013.png>)\n<!-- figure-asset:end -->",
+      "label": "Figure 5"
+    }
+  ]
+}

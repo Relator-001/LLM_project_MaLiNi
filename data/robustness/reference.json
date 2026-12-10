@@ -1,0 +1,24 @@
+{
+  "base_commit": "21973cfac0e1a6d0444a7605a91a785792a08f5c",
+  "gold_sha256": "778fe005bbe7a6d266e0490f816caf6b6b43a18269b7275ab53375541b070575",
+  "agent_code_sha256": {
+    "run.py": "1312a31f62bd158642bac64e15754d3757c3a815bfbf26f725523318e1db7cbf",
+    "src/agent.py": "2b76922db0c8a0bfec1eab1755ca9a3ca72f1acb364e9460f431469eecf640c4",
+    "src/baseline.py": "eb6dd1f593a5e811191bbbc87f1737037a910cd39c16b2aa03aee3de886244af",
+    "src/llm.py": "31228926bff65b572ff0b856792dd07c66806526f730ab36ebcb2160782dd906",
+    "src/paper_loader.py": "8df1eae57bf733e6110e8f5d2b0ce565141c65c360b4e41869a9577744afdc05",
+    "src/retrieval.py": "afe1059cbcb9fb5b4783c9c67e3c6969fca957ce55f7f479526d7db8095c4440",
+    "src/validation.py": "b0225b08f4bfe0ab60405744d0ffd5d0f3be6d1879212859aa1180f3773fc0e2"
+  },
+  "selection": [
+    "p30_01",
+    "p30_02",
+    "p30_04",
+    "p48_01",
+    "p48_03",
+    "p48_05",
+    "p49_03",
+    "p49_05"
+  ],
+  "article_format": "Extra blank lines before block content and whitespace padding in edge cells of Markdown table rows."
+}
