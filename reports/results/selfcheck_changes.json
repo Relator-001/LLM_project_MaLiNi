@@ -1,0 +1,14 @@
+[
+  {
+    "instance_id": "p30_06",
+    "draft": "warranted",
+    "final": "overclaimed",
+    "manual": "warranted"
+  },
+  {
+    "instance_id": "p49_05",
+    "draft": "overclaimed",
+    "final": "contradicted",
+    "manual": "warranted"
+  }
+]

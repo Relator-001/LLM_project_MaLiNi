@@ -1,0 +1,20 @@
+{
+  "repository": "Relator-001/LLM_project_MaLiNi",
+  "ref": "main",
+  "manual_blob_sha": "6760c66527481ebdb274efe7d2c4a0fea4fead55",
+  "reviews_blob_sha": "60f97b3fdc846a12138f3c35026ad2fd12d85209",
+  "review_status": "Records synchronized with user-provided agreed corrected annotations; p30_04 resolution reported by user.",
+  "reference_commit": "6c59982ceb290f8afa089938f5650f3c37710706",
+  "delivered_manual_sha256": "1366795d2c15c69ee0c72cf195ae2238cba68e150149a35b90f245413dccafaf",
+  "label_and_evidence_sets_unchanged": true,
+  "manual_edits": "Explanations edited at author request; existing P49 review metadata synchronized; P48 numeric typo corrected from existing review. P30 independent review remains pending.",
+  "scoring_reference": "data/submission/final_annotations.jsonl",
+  "final_reference_sha256": "0928f6510e350adf05e15f7e21f218c5d54256d6cd67e2b0831599444ef07bc6",
+  "manual_preserved": "Initial manual verdicts and evidence retained; reviewer metadata synchronized. p30_04 initial warranted retained for method comparison.",
+  "gold_class_counts": {
+    "warranted": 16,
+    "overclaimed": 2,
+    "contradicted": 0,
+    "insufficient": 0
+  }
+}

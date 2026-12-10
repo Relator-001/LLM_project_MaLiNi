@@ -1,0 +1,8 @@
+{
+  "instance_id": "p30_01",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": ["b0007", "b0013", "b0072", "b0081", "b0095"],
+  "issue_tags": ["comparison_not_supported"],
+  "rationale_short": "The paper directly supports the claim by showing that Transformers are overconfident despite effectiveness, using calibration curves and metrics like BBS."
+}

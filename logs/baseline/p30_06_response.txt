@@ -1,0 +1,8 @@
+{
+  "instance_id": "p30_06",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": ["b0072", "b0084", "b0089", "b0093", "b0102"],
+  "issue_tags": ["comparison_not_supported"],
+  "rationale_short": "The paper directly shows that ECE and Brier Score fail to capture overconfidence in high-effectiveness regimes, contradicting calibration curves, and that BBS reveals true calibration issues."
+}

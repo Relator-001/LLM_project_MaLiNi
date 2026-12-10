@@ -1,0 +1,8 @@
+{
+  "instance_id": "p48_04",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": ["b0078", "b0079"],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The paper directly states that SVM-SMOTE (SSMT) can be more time-consuming than tree-based ensembles in some cases, supported by runtime analysis in Figure 3 and detailed discussion in b0078 and b0079."
+}

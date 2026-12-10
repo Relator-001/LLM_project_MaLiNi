@@ -1,0 +1,8 @@
+{
+  "instance_id": "p48_06",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": ["b0061", "b0178", "b0182", "b0183", "b0185"],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The paper directly states that hybrid methods like SMOTEENN and SMOTETomek do not consistently outperform their single-component counterparts across imbalance levels, supported by extended results showing comparable or worse performance in AP, F1, and BAC."
+}

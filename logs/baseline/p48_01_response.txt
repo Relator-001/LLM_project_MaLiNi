@@ -1,0 +1,8 @@
+{
+  "instance_id": "p48_01",
+  "verdict": "overclaimed",
+  "confidence": 0.95,
+  "predicted_eids": ["b0060", "b0061", "b0066"],
+  "issue_tags": ["comparison_not_supported"],
+  "rationale_short": "The paper does not explicitly report the mean AUPRC for the decision tree with Random Undersampling or the decision tree without balancing. The claim is overgeneralized from the provided data."
+}

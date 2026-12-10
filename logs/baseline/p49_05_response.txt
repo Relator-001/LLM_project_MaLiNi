@@ -1,0 +1,8 @@
+{
+  "instance_id": "p49_05",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": [118, 119, 120, 121, 122],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The claim is supported by the aggregated results showing Yi-1.5 34B's accuracy range (60.6% to 71.1%) and Llama-3 70B's (68.8% to 72.4%) across AGIEval, with Yi-1.5 having a wider range."
+}

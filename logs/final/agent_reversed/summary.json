@@ -1,0 +1,10 @@
+{
+  "requested": 18,
+  "valid": 17,
+  "errors": [
+    {
+      "instance_id": "p49_04",
+      "error": "ValidationError: ['b0115', 'b0115'] has non-unique elements\n\nFailed validating 'uniqueItems' in schema['properties']['predicted_eids']:\n    {'type': 'array',\n     'uniqueItems': True,\n     'items': {'type': 'string', 'minLength': 1}}\n\nOn instance['predicted_eids']:\n    ['b0115', 'b0115']"
+    }
+  ]
+}

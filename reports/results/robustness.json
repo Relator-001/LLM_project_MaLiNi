@@ -1,0 +1,16 @@
+{
+  "claims": 18,
+  "paired_valid": 17,
+  "agreement_all_claims": 0.7222222222222222,
+  "agreement_paired_valid": 0.7647058823529411,
+  "changed_verdicts": [
+    "p30_06",
+    "p48_03",
+    "p49_02",
+    "p49_05"
+  ],
+  "missing_original": [],
+  "missing_perturbed": [
+    "p49_04"
+  ]
+}

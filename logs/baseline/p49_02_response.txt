@@ -1,0 +1,8 @@
+{
+  "instance_id": "p49_02",
+  "verdict": "warranted",
+  "confidence": 0.95,
+  "predicted_eids": [b0108, b0110, b0112, b0114, b0116],
+  "issue_tags": ["evidence_missing_or_incomplete"],
+  "rationale_short": "The paper directly reports mean micro accuracy for Mistral Large 123B (70.9%) and Mistral Nemo 12B (40.7%) on MATH, supporting the claim."
+}
