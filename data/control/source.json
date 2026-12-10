@@ -1,0 +1,19 @@
+{
+  "paper_id": "P50",
+  "title": "Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs",
+  "authors": [
+    "Andong Hua",
+    "Kenan Tang",
+    "Chenhe Gu",
+    "Jindong Gu",
+    "Eric Wong",
+    "Yao Qin"
+  ],
+  "year": 2025,
+  "version": "EMNLP 2025 proceedings",
+  "source": "https://aclanthology.org/2025.emnlp-main.1006/",
+  "doi": "10.18653/v1/2025.emnlp-main.1006",
+  "article_sha256": "21735ccc1af7ec4daedc3fe62494bccfafd89fed109f5a7761e50cfceee9c1af",
+  "frozen_agent_commit": "21973cfac0e1a6d0444a7605a91a785792a08f5c",
+  "split_note": "P50 was previously prepared for PDF extraction, removed from submission, and is absent from the model-run input manifests used for the main study. These six claims were selected after the code was frozen."
+}

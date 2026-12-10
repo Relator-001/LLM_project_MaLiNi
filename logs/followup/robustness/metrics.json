@@ -1,0 +1,846 @@
+{
+  "claim_paraphrase": {
+    "claims": 8,
+    "valid_pairs": 8,
+    "same_verdict_count": 5,
+    "same_verdict_rate_valid_pairs": 0.625,
+    "same_verdict_rate_all_claims": 0.625,
+    "same_evidence_set_count": 3,
+    "same_evidence_rate_valid_pairs": 0.375,
+    "same_evidence_rate_all_claims": 0.375,
+    "before": {
+      "claims": 8,
+      "valid_predictions": 8,
+      "gold_class_counts": {
+        "warranted": 6,
+        "overclaimed": 2,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "majority_class_accuracy": 0.75,
+      "coverage": 1.0,
+      "accuracy_all_claims": 0.375,
+      "macro_f1_present_gold_classes": 0.4222222222222222,
+      "macro_f1_all_four_classes": 0.2111111111111111,
+      "f1_per_class": {
+        "warranted": 0.4444444444444444,
+        "overclaimed": 0.4,
+        "contradicted": 0.0,
+        "insufficient": 0.0
+      },
+      "mean_evidence_set_f1": 0.3833333333333333,
+      "confusion": {
+        "warranted": {
+          "warranted": 2,
+          "overclaimed": 2,
+          "contradicted": 2,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "overclaimed": {
+          "warranted": 1,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "contradicted": {
+          "warranted": 0,
+          "overclaimed": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "insufficient": {
+          "warranted": 0,
+          "overclaimed": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        }
+      }
+    },
+    "after": {
+      "claims": 8,
+      "valid_predictions": 8,
+      "gold_class_counts": {
+        "warranted": 6,
+        "overclaimed": 2,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "majority_class_accuracy": 0.75,
+      "coverage": 1.0,
+      "accuracy_all_claims": 0.5,
+      "macro_f1_present_gold_classes": 0.5,
+      "macro_f1_all_four_classes": 0.25,
+      "f1_per_class": {
+        "warranted": 0.6,
+        "overclaimed": 0.4,
+        "contradicted": 0.0,
+        "insufficient": 0.0
+      },
+      "mean_evidence_set_f1": 0.37202380952380953,
+      "confusion": {
+        "warranted": {
+          "warranted": 3,
+          "overclaimed": 2,
+          "contradicted": 1,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "overclaimed": {
+          "warranted": 1,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "contradicted": {
+          "warranted": 0,
+          "overclaimed": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "insufficient": {
+          "warranted": 0,
+          "overclaimed": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "instance_id": "p30_01",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0060",
+          "b0070",
+          "b0153"
+        ],
+        "original": {
+          "instance_id": "p30_01",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0007",
+            "b0015",
+            "b0016",
+            "b0018",
+            "b0019",
+            "b0072",
+            "b0074",
+            "b0079"
+          ],
+          "issue_tags": [],
+          "rationale_short": "The article directly states that despite superior effectiveness, Transformers remain markedly overconfident, supported by calibration curves, Brier Score decomposition, and BBS results. All claims are empirically grounded in the text, with no unsupported generalizations or numerical exaggerations."
+        },
+        "variant": {
+          "instance_id": "p30_01_rephrase",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b0019",
+            "b0042",
+            "b0084",
+            "b0155"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim generalizes 'marked overconfidence' across all Transformer predictions, but evidence shows it specifically manifests in high-confidence error predictions, which are rare and masked by traditional metrics. The article emphasizes overconfidence on errors, not universally, thus the generalization is unsupported and overreaching."
+        },
+        "same_verdict": false,
+        "same_evidence_set": false
+      },
+      {
+        "instance_id": "p30_02",
+        "gold_verdict": "overclaimed",
+        "gold_evidence": [
+          "b0060"
+        ],
+        "original": {
+          "instance_id": "p30_02",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b0015",
+            "b0073",
+            "b0082",
+            "b0083",
+            "b0093"
+          ],
+          "issue_tags": [
+            "unsupported_generalization",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The article shows fine-tuned Transformer models outperform traditional classifiers in effectiveness but are poorly calibrated. It explicitly states traditional metrics misrepresent calibration, contradicting the claim of consistent superiority. The claim generalizes beyond evidence, which only supports effectiveness in specific regimes and under fine-tuning."
+        },
+        "variant": {
+          "instance_id": "p30_02_rephrase",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b0015",
+            "b0016",
+            "b0070",
+            "b0071",
+            "b0072",
+            "b0082",
+            "b0083",
+            "b0085"
+          ],
+          "issue_tags": [
+            "unsupported_generalization",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The article confirms Transformer models achieve higher effectiveness but are poorly calibrated. Traditional metrics falsely suggest better calibration, while BBS reveals LR is more calibrated. The claim of 'consistently better performance' in confidence quality is unsupported and contradicted by evidence showing overconfidence in Transformers."
+        },
+        "same_verdict": true,
+        "same_evidence_set": false
+      },
+      {
+        "instance_id": "p30_04",
+        "gold_verdict": "overclaimed",
+        "gold_evidence": [
+          "b0071",
+          "b0072",
+          "b0095"
+        ],
+        "original": {
+          "instance_id": "p30_04",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0095"
+          ],
+          "issue_tags": [],
+          "rationale_short": "Block b0095 explicitly states RoBERTa yields the worst results in four of six datasets and statistically ties for the worst in the remaining two under BBS, directly supporting the claim with precise numerical and comparative evidence from the article's calibration analysis."
+        },
+        "variant": {
+          "instance_id": "p30_04_rephrase",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0095"
+          ],
+          "issue_tags": [],
+          "rationale_short": "The claim is directly supported by b0095, which states RoBERTa yields the worst results in four of six datasets and ties for worst in two, with explicit statistical evidence from BBS results matching the claim exactly."
+        },
+        "same_verdict": true,
+        "same_evidence_set": true
+      },
+      {
+        "instance_id": "p48_01",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0053",
+          "b0058",
+          "b0060",
+          "b0061"
+        ],
+        "original": {
+          "instance_id": "p48_01",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b0060",
+            "b0061"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim generalizes a specific result (RUS AUPRC = 0.494 vs. 0.510) from the IR ∈ [0, 5) group to all datasets with imbalance ratio in [0, 5), ignoring that this is only true for one method and one dataset group. The evidence shows RUS performs worse than base in this group, but other methods (e.g., ENN, RENN) outperform base, and the claim lacks support for a broad, universal outcome. This constitutes an unsupported generalization."
+        },
+        "variant": {
+          "instance_id": "p48_01_rephrase",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0058",
+            "b0060",
+            "b0061"
+          ],
+          "issue_tags": [],
+          "rationale_short": "Table 2 explicitly states that for IR ∈ [0, 5), no balancing (Base) has 51.0 AUPRC, while Random Undersampling (RUS) has 49.4 AUPRC, directly supporting the claim with exact numerical values from the table."
+        },
+        "same_verdict": false,
+        "same_evidence_set": false
+      },
+      {
+        "instance_id": "p48_03",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0060",
+          "b0061",
+          "b0069"
+        ],
+        "original": {
+          "instance_id": "p48_03",
+          "verdict": "contradicted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0069"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The claim states BRF has higher balanced accuracy (0.880 vs. 0.746) and lower AUPRC (0.329 vs. 0.426) in extreme imbalance. However, Table 2 shows BRF's AUPRC is 44.6×10⁻² = 0.446, not 0.329, and balanced accuracy is 74.6%, not 0.880. The reported values in the claim are numerically incorrect and not supported by the data."
+        },
+        "variant": {
+          "instance_id": "p48_03_rephrase",
+          "verdict": "contradicted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0058",
+            "b0069",
+            "b0200"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim states BRF achieves 0.880 balanced accuracy and 0.329 AUPRC in extreme imbalance, but Table 2 shows extreme imbalance (IR>50) BAC averages around 74.6-75.8% (not 0.880) and AUPRC around 42.6-48.1% (not 0.329). BRF's performance is not specified with these values, and the claim contradicts the data in the table and text."
+        },
+        "same_verdict": true,
+        "same_evidence_set": false
+      },
+      {
+        "instance_id": "p48_05",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0083",
+          "b0085",
+          "b0086"
+        ],
+        "original": {
+          "instance_id": "p48_05",
+          "verdict": "overclaimed",
+          "confidence": 0.9,
+          "predicted_eids": [
+            "b0086"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim that IHT generally improves AUPRC as imbalance increases is contradicted by b0086, which states IHT improves initially but degrades as imbalance increases due to fewer hard examples, showing no general improvement trend."
+        },
+        "variant": {
+          "instance_id": "p48_05_rephrase",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b0086"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim asserts a general rise in IHT's mean AUPRC as minority samples are removed, but b0086 shows IHT improves initially then degrades under extreme imbalance. Performance peaks at moderate imbalance and declines as minority class shrinks, contradicting a consistent rise. This supports only a limited, conditional trend, not a general increase."
+        },
+        "same_verdict": true,
+        "same_evidence_set": true
+      },
+      {
+        "instance_id": "p49_03",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0032",
+          "b0112",
+          "b0113"
+        ],
+        "original": {
+          "instance_id": "p49_03",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0112"
+          ],
+          "issue_tags": [],
+          "rationale_short": "Table 5 (b0112) shows Mistral Nemo 12B's AGIEval accuracy range as [35.9%, 65.1%], with a difference of 29.2 percentage points, directly matching the claim. The context specifies this is from the Choice Order Robustness task with fixed prompt and altered answer order, fully supporting the numerical and experimental scope of the claim."
+        },
+        "variant": {
+          "instance_id": "p49_03_rephrase",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0112"
+          ],
+          "issue_tags": [],
+          "rationale_short": "Table 5 (b0112) explicitly states Mistral Nemo 12B's AGIEval accuracy range as [35.9%, 65.1%], confirming a 29.2 percentage point spread when answer choice order is varied. The claim is precisely supported by the data, with no contradictions or unsupported generalizations."
+        },
+        "same_verdict": true,
+        "same_evidence_set": true
+      },
+      {
+        "instance_id": "p49_05",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0065",
+          "b0066",
+          "b0118",
+          "b0119"
+        ],
+        "original": {
+          "instance_id": "p49_05",
+          "verdict": "contradicted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0118"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim asserts Yi-1.5 34B has a wider accuracy range (60.6%–71.1%) than Llama-3 70B (68.8%–72.4%), but Table 7 (b0118) shows Llama-3 70B's AGIEval range is 68.8% to 72.4%, which is wider. The claim is numerically incorrect and directly contradicted by the evidence."
+        },
+        "variant": {
+          "instance_id": "p49_05_rephrase",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0108",
+            "b0112",
+            "b0118"
+          ],
+          "issue_tags": [],
+          "rationale_short": "Evidence in b0108 shows Yi-1.5 34B's AGIEval accuracy range is 60.6%-71.1% and Llama-3 70B's is 68.8%-72.4%, confirming the claim's numerical accuracy. The outlier is removed as stated, and the ranges are directly reported. No unsupported generalization or inconsistency is found; the claim is factually supported by the data."
+        },
+        "same_verdict": false,
+        "same_evidence_set": false
+      }
+    ]
+  },
+  "article_format": {
+    "claims": 8,
+    "valid_pairs": 8,
+    "same_verdict_count": 7,
+    "same_verdict_rate_valid_pairs": 0.875,
+    "same_verdict_rate_all_claims": 0.875,
+    "same_evidence_set_count": 4,
+    "same_evidence_rate_valid_pairs": 0.5,
+    "same_evidence_rate_all_claims": 0.5,
+    "before": {
+      "claims": 8,
+      "valid_predictions": 8,
+      "gold_class_counts": {
+        "warranted": 6,
+        "overclaimed": 2,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "majority_class_accuracy": 0.75,
+      "coverage": 1.0,
+      "accuracy_all_claims": 0.375,
+      "macro_f1_present_gold_classes": 0.4222222222222222,
+      "macro_f1_all_four_classes": 0.2111111111111111,
+      "f1_per_class": {
+        "warranted": 0.4444444444444444,
+        "overclaimed": 0.4,
+        "contradicted": 0.0,
+        "insufficient": 0.0
+      },
+      "mean_evidence_set_f1": 0.3833333333333333,
+      "confusion": {
+        "warranted": {
+          "warranted": 2,
+          "overclaimed": 2,
+          "contradicted": 2,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "overclaimed": {
+          "warranted": 1,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "contradicted": {
+          "warranted": 0,
+          "overclaimed": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "insufficient": {
+          "warranted": 0,
+          "overclaimed": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        }
+      }
+    },
+    "after": {
+      "claims": 8,
+      "valid_predictions": 8,
+      "gold_class_counts": {
+        "warranted": 6,
+        "overclaimed": 2,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "majority_class_accuracy": 0.75,
+      "coverage": 1.0,
+      "accuracy_all_claims": 0.5,
+      "macro_f1_present_gold_classes": 0.55,
+      "macro_f1_all_four_classes": 0.275,
+      "f1_per_class": {
+        "warranted": 0.6,
+        "overclaimed": 0.5,
+        "contradicted": 0.0,
+        "insufficient": 0.0
+      },
+      "mean_evidence_set_f1": 0.3821428571428571,
+      "confusion": {
+        "warranted": {
+          "warranted": 3,
+          "overclaimed": 1,
+          "contradicted": 2,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "overclaimed": {
+          "warranted": 1,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "contradicted": {
+          "warranted": 0,
+          "overclaimed": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        },
+        "insufficient": {
+          "warranted": 0,
+          "overclaimed": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "missing": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "instance_id": "p30_01",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0060",
+          "b0070",
+          "b0153"
+        ],
+        "original": {
+          "instance_id": "p30_01",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0007",
+            "b0015",
+            "b0016",
+            "b0018",
+            "b0019",
+            "b0072",
+            "b0074",
+            "b0079"
+          ],
+          "issue_tags": [],
+          "rationale_short": "The article directly states that despite superior effectiveness, Transformers remain markedly overconfident, supported by calibration curves, Brier Score decomposition, and BBS results. All claims are empirically grounded in the text, with no unsupported generalizations or numerical exaggerations."
+        },
+        "variant": {
+          "instance_id": "p30_01_format",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0007",
+            "b0015",
+            "b0016",
+            "b0018",
+            "b0019",
+            "b0072",
+            "b0074",
+            "b0079"
+          ],
+          "issue_tags": [],
+          "rationale_short": "The claim is directly supported by the article: b0007 states Transformers remain markedly overconfident despite superior effectiveness; b0015, b0016, b0018, b0019, b0072, b0074, and b0079 provide empirical evidence via calibration curves, metric contradictions, and BBS analysis. No unsupported generalizations or numerical inconsistencies are found."
+        },
+        "same_verdict": true,
+        "same_evidence_set": true
+      },
+      {
+        "instance_id": "p30_02",
+        "gold_verdict": "overclaimed",
+        "gold_evidence": [
+          "b0060"
+        ],
+        "original": {
+          "instance_id": "p30_02",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b0015",
+            "b0073",
+            "b0082",
+            "b0083",
+            "b0093"
+          ],
+          "issue_tags": [
+            "unsupported_generalization",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The article shows fine-tuned Transformer models outperform traditional classifiers in effectiveness but are poorly calibrated. It explicitly states traditional metrics misrepresent calibration, contradicting the claim of consistent superiority. The claim generalizes beyond evidence, which only supports effectiveness in specific regimes and under fine-tuning."
+        },
+        "variant": {
+          "instance_id": "p30_02_format",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b0015",
+            "b0073",
+            "b0082",
+            "b0093"
+          ],
+          "issue_tags": [
+            "unsupported_generalization",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The article shows fine-tuned Transformer models outperform traditional classifiers in effectiveness but are poorly calibrated. It explicitly states traditional metrics misrepresent calibration, contradicting the claim of consistent superiority. The claim generalizes beyond the study's scope (fine-tuned models only) and ignores calibration flaws, making it overclaimed."
+        },
+        "same_verdict": true,
+        "same_evidence_set": false
+      },
+      {
+        "instance_id": "p30_04",
+        "gold_verdict": "overclaimed",
+        "gold_evidence": [
+          "b0071",
+          "b0072",
+          "b0095"
+        ],
+        "original": {
+          "instance_id": "p30_04",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0095"
+          ],
+          "issue_tags": [],
+          "rationale_short": "Block b0095 explicitly states RoBERTa yields the worst results in four of six datasets and statistically ties for the worst in the remaining two under BBS, directly supporting the claim with precise numerical and comparative evidence from the article's calibration analysis."
+        },
+        "variant": {
+          "instance_id": "p30_04_format",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0095"
+          ],
+          "issue_tags": [],
+          "rationale_short": "Block b0095 explicitly states RoBERTa yields the worst results in four of six datasets and statistically ties for the worst in the remaining two, directly supporting the claim with precise numerical and comparative evidence from the BBS analysis."
+        },
+        "same_verdict": true,
+        "same_evidence_set": true
+      },
+      {
+        "instance_id": "p48_01",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0053",
+          "b0058",
+          "b0060",
+          "b0061"
+        ],
+        "original": {
+          "instance_id": "p48_01",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b0060",
+            "b0061"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim generalizes a specific result (RUS AUPRC = 0.494 vs. 0.510) from the IR ∈ [0, 5) group to all datasets with imbalance ratio in [0, 5), ignoring that this is only true for one method and one dataset group. The evidence shows RUS performs worse than base in this group, but other methods (e.g., ENN, RENN) outperform base, and the claim lacks support for a broad, universal outcome. This constitutes an unsupported generalization."
+        },
+        "variant": {
+          "instance_id": "p48_01_format",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0058",
+            "b0060",
+            "b0061"
+          ],
+          "issue_tags": [],
+          "rationale_short": "The claim that Random Undersampling reduces AUPRC from 0.510 to 0.494 in imbalance ratio [0,5) is directly supported by Table 2, which shows for IR ∈ [0,5): Base AUPRC = 51.0 and RUS AUPRC = 49.4. This is consistent across the group of 28 datasets. The article explicitly states undersampling causes performance degradation, and the values are reported in the main benchmark table. The claim is specific, accurate, and directly backed by the data without unsupported generalization."
+        },
+        "same_verdict": false,
+        "same_evidence_set": false
+      },
+      {
+        "instance_id": "p48_03",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0060",
+          "b0061",
+          "b0069"
+        ],
+        "original": {
+          "instance_id": "p48_03",
+          "verdict": "contradicted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0069"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The claim states BRF has higher balanced accuracy (0.880 vs. 0.746) and lower AUPRC (0.329 vs. 0.426) in extreme imbalance. However, Table 2 shows BRF's AUPRC is 44.6×10⁻² = 0.446, not 0.329, and balanced accuracy is 74.6%, not 0.880. The reported values in the claim are numerically incorrect and not supported by the data."
+        },
+        "variant": {
+          "instance_id": "p48_03_format",
+          "verdict": "contradicted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0069",
+            "b0200"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim states BRF has 0.880 balanced accuracy and 0.329 AUPRC in extreme imbalance, but Table 2 shows BAC = 74.6% (0.746) and AUPRC = 42.6% (0.426) for BRF in IR>50 group. The values in the claim are off by over 10 percentage points. Additionally, b0200 explicitly states BRF fails on extreme imbalance due to insufficient training data, directly contradicting the claim of superior performance."
+        },
+        "same_verdict": true,
+        "same_evidence_set": false
+      },
+      {
+        "instance_id": "p48_05",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0083",
+          "b0085",
+          "b0086"
+        ],
+        "original": {
+          "instance_id": "p48_05",
+          "verdict": "overclaimed",
+          "confidence": 0.9,
+          "predicted_eids": [
+            "b0086"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim that IHT generally improves AUPRC as imbalance increases is contradicted by b0086, which states IHT improves initially but degrades as imbalance increases due to fewer hard examples, showing no general improvement trend."
+        },
+        "variant": {
+          "instance_id": "p48_05_format",
+          "verdict": "overclaimed",
+          "confidence": 0.9,
+          "predicted_eids": [
+            "b0086"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "The claim that IHT generally improves AUPRC as imbalance increases is contradicted by b0086, which states IHT improves initially but degrades as imbalance increases due to fewer hard examples. The evidence shows a diminishing effect, not a general improvement."
+        },
+        "same_verdict": true,
+        "same_evidence_set": true
+      },
+      {
+        "instance_id": "p49_03",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0032",
+          "b0112",
+          "b0113"
+        ],
+        "original": {
+          "instance_id": "p49_03",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0112"
+          ],
+          "issue_tags": [],
+          "rationale_short": "Table 5 (b0112) shows Mistral Nemo 12B's AGIEval accuracy range as [35.9%, 65.1%], with a difference of 29.2 percentage points, directly matching the claim. The context specifies this is from the Choice Order Robustness task with fixed prompt and altered answer order, fully supporting the numerical and experimental scope of the claim."
+        },
+        "variant": {
+          "instance_id": "p49_03_format",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0058",
+            "b0112"
+          ],
+          "issue_tags": [],
+          "rationale_short": "The article explicitly states in Table 5 (b0112) that Mistral Nemo 12B's AGIEval accuracy ranges from 35.9% to 65.1% (difference of 29.2 percentage points) when answer choice order is changed. This is directly supported by the data and cited in the text (b0058). The claim is specific, accurate, and fully backed by the evidence without overgeneralization."
+        },
+        "same_verdict": true,
+        "same_evidence_set": false
+      },
+      {
+        "instance_id": "p49_05",
+        "gold_verdict": "warranted",
+        "gold_evidence": [
+          "b0065",
+          "b0066",
+          "b0118",
+          "b0119"
+        ],
+        "original": {
+          "instance_id": "p49_05",
+          "verdict": "contradicted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b0118"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim asserts Yi-1.5 34B has a wider accuracy range (60.6%–71.1%) than Llama-3 70B (68.8%–72.4%), but Table 7 (b0118) shows Llama-3 70B's AGIEval range is 68.8% to 72.4%, which is wider. The claim is numerically incorrect and directly contradicted by the evidence."
+        },
+        "variant": {
+          "instance_id": "p49_05_format",
+          "verdict": "contradicted",
+          "confidence": 0.99,
+          "predicted_eids": [
+            "b0118"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim asserts Yi-1.5 34B has a wider accuracy range (60.6%–71.1%) than Llama-3 70B (68.8%–72.4%), but Table 7 (b0118) shows Llama-3 70B's range is 68.8% to 72.4% and Yi-1.5 34B's is 60.6% to 71.1%. The latter is narrower, directly contradicting the claim. The numerical values are explicitly stated in the aggregated results, making the claim factually incorrect."
+        },
+        "same_verdict": true,
+        "same_evidence_set": true
+      }
+    ]
+  },
+  "equivalence_confirmations_pending": [
+    "p30_01_rephrase",
+    "p30_01_format",
+    "p30_02_rephrase",
+    "p30_02_format",
+    "p30_04_rephrase",
+    "p30_04_format",
+    "p48_01_rephrase",
+    "p48_01_format",
+    "p48_03_rephrase",
+    "p48_03_format",
+    "p48_05_rephrase",
+    "p48_05_format",
+    "p49_03_rephrase",
+    "p49_03_format",
+    "p49_05_rephrase",
+    "p49_05_format"
+  ]
+}
