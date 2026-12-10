@@ -1,0 +1,11 @@
+{
+  "repository": "Relator-001/LLM_project_MaLiNi",
+  "ref": "main",
+  "manual_blob_sha": "6760c66527481ebdb274efe7d2c4a0fea4fead55",
+  "reviews_blob_sha": "60f97b3fdc846a12138f3c35026ad2fd12d85209",
+  "review_status": "P30 source review incomplete; metrics provisional. Predictions fixed before later review changes.",
+  "reference_commit": "6c59982ceb290f8afa089938f5650f3c37710706",
+  "delivered_manual_sha256": "1366795d2c15c69ee0c72cf195ae2238cba68e150149a35b90f245413dccafaf",
+  "label_and_evidence_sets_unchanged": true,
+  "manual_edits": "Explanations edited at author request; existing P49 review metadata synchronized; P48 numeric typo corrected from existing review. P30 independent review remains pending."
+}

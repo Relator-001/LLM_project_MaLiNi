@@ -1,0 +1,222 @@
+{
+  "llm_full": {
+    "claims": 18,
+    "valid_predictions": 18,
+    "gold_class_counts": {
+      "warranted": 17,
+      "overclaimed": 1,
+      "contradicted": 0,
+      "insufficient": 0
+    },
+    "majority_class_accuracy": 0.9444444444444444,
+    "coverage": 1.0,
+    "accuracy_all_claims": 0.5,
+    "macro_f1_present_gold_classes": 0.42000000000000004,
+    "macro_f1_all_four_classes": 0.21000000000000002,
+    "f1_per_class": {
+      "warranted": 0.64,
+      "overclaimed": 0.2,
+      "contradicted": 0.0,
+      "insufficient": 0.0
+    },
+    "mean_evidence_set_f1": 0.32407407407407407,
+    "confusion": {
+      "warranted": {
+        "warranted": 8,
+        "overclaimed": 8,
+        "contradicted": 1,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "overclaimed": {
+        "warranted": 0,
+        "overclaimed": 1,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "contradicted": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      }
+    },
+    "runtime_seconds_excluding_model_load": 555.7323344689794,
+    "total_input_tokens": 806177,
+    "total_output_tokens": 2699,
+    "model_calls_attempted": 18
+  },
+  "agent_raw": {
+    "claims": 18,
+    "valid_predictions": 18,
+    "gold_class_counts": {
+      "warranted": 17,
+      "overclaimed": 1,
+      "contradicted": 0,
+      "insufficient": 0
+    },
+    "majority_class_accuracy": 0.9444444444444444,
+    "coverage": 1.0,
+    "accuracy_all_claims": 0.4444444444444444,
+    "macro_f1_present_gold_classes": 0.3916666666666667,
+    "macro_f1_all_four_classes": 0.19583333333333336,
+    "f1_per_class": {
+      "warranted": 0.5833333333333334,
+      "overclaimed": 0.2,
+      "contradicted": 0.0,
+      "insufficient": 0.0
+    },
+    "mean_evidence_set_f1": 0.41759259259259257,
+    "confusion": {
+      "warranted": {
+        "warranted": 7,
+        "overclaimed": 8,
+        "contradicted": 2,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "overclaimed": {
+        "warranted": 0,
+        "overclaimed": 1,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "contradicted": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      }
+    },
+    "runtime_seconds_excluding_model_load": 555.4064948712476,
+    "total_input_tokens": 457025,
+    "total_output_tokens": 6364,
+    "model_calls_attempted": 54
+  },
+  "agent_reversed": {
+    "claims": 18,
+    "valid_predictions": 17,
+    "gold_class_counts": {
+      "warranted": 17,
+      "overclaimed": 1,
+      "contradicted": 0,
+      "insufficient": 0
+    },
+    "majority_class_accuracy": 0.9444444444444444,
+    "coverage": 0.9444444444444444,
+    "accuracy_all_claims": 0.4444444444444444,
+    "macro_f1_present_gold_classes": 0.38257575757575757,
+    "macro_f1_all_four_classes": 0.19128787878787878,
+    "f1_per_class": {
+      "warranted": 0.5833333333333334,
+      "overclaimed": 0.18181818181818182,
+      "contradicted": 0.0,
+      "insufficient": 0.0
+    },
+    "mean_evidence_set_f1": 0.3030864197530864,
+    "confusion": {
+      "warranted": {
+        "warranted": 7,
+        "overclaimed": 9,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 1
+      },
+      "overclaimed": {
+        "warranted": 0,
+        "overclaimed": 1,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "contradicted": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      }
+    },
+    "runtime_seconds_excluding_model_load": 583.1477161138318,
+    "total_input_tokens": 440076,
+    "total_output_tokens": 7171,
+    "model_calls_attempted": 53
+  },
+  "agent_draft": {
+    "claims": 18,
+    "valid_predictions": 18,
+    "gold_class_counts": {
+      "warranted": 17,
+      "overclaimed": 1,
+      "contradicted": 0,
+      "insufficient": 0
+    },
+    "majority_class_accuracy": 0.9444444444444444,
+    "coverage": 1.0,
+    "accuracy_all_claims": 0.5,
+    "macro_f1_present_gold_classes": 0.42000000000000004,
+    "macro_f1_all_four_classes": 0.21000000000000002,
+    "f1_per_class": {
+      "warranted": 0.64,
+      "overclaimed": 0.2,
+      "contradicted": 0.0,
+      "insufficient": 0.0
+    },
+    "mean_evidence_set_f1": 0.4324074074074074,
+    "confusion": {
+      "warranted": {
+        "warranted": 8,
+        "overclaimed": 8,
+        "contradicted": 1,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "overclaimed": {
+        "warranted": 0,
+        "overclaimed": 1,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "contradicted": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      }
+    }
+  }
+}
