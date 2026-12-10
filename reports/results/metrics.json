@@ -1,35 +1,87 @@
 {
+  "manual": {
+    "claims": 18,
+    "valid_predictions": 18,
+    "gold_class_counts": {
+      "warranted": 16,
+      "overclaimed": 2,
+      "contradicted": 0,
+      "insufficient": 0
+    },
+    "majority_class_accuracy": 0.8888888888888888,
+    "coverage": 1.0,
+    "accuracy_all_claims": 0.9444444444444444,
+    "macro_f1_present_gold_classes": 0.8181818181818181,
+    "macro_f1_all_four_classes": 0.40909090909090906,
+    "f1_per_class": {
+      "warranted": 0.9696969696969697,
+      "overclaimed": 0.6666666666666666,
+      "contradicted": 0.0,
+      "insufficient": 0.0
+    },
+    "mean_evidence_set_f1": 0.9465608465608466,
+    "confusion": {
+      "warranted": {
+        "warranted": 16,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "overclaimed": {
+        "warranted": 1,
+        "overclaimed": 1,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "contradicted": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0,
+        "missing": 0
+      }
+    }
+  },
   "llm_full": {
     "claims": 18,
     "valid_predictions": 18,
     "gold_class_counts": {
-      "warranted": 17,
-      "overclaimed": 1,
+      "warranted": 16,
+      "overclaimed": 2,
       "contradicted": 0,
       "insufficient": 0
     },
-    "majority_class_accuracy": 0.9444444444444444,
+    "majority_class_accuracy": 0.8888888888888888,
     "coverage": 1.0,
-    "accuracy_all_claims": 0.5,
-    "macro_f1_present_gold_classes": 0.42000000000000004,
-    "macro_f1_all_four_classes": 0.21000000000000002,
+    "accuracy_all_claims": 0.4444444444444444,
+    "macro_f1_present_gold_classes": 0.38257575757575757,
+    "macro_f1_all_four_classes": 0.19128787878787878,
     "f1_per_class": {
-      "warranted": 0.64,
-      "overclaimed": 0.2,
+      "warranted": 0.5833333333333334,
+      "overclaimed": 0.18181818181818182,
       "contradicted": 0.0,
       "insufficient": 0.0
     },
-    "mean_evidence_set_f1": 0.32407407407407407,
+    "mean_evidence_set_f1": 0.3574074074074074,
     "confusion": {
       "warranted": {
-        "warranted": 8,
+        "warranted": 7,
         "overclaimed": 8,
         "contradicted": 1,
         "insufficient": 0,
         "missing": 0
       },
       "overclaimed": {
-        "warranted": 0,
+        "warranted": 1,
         "overclaimed": 1,
         "contradicted": 0,
         "insufficient": 0,
@@ -59,33 +111,33 @@
     "claims": 18,
     "valid_predictions": 18,
     "gold_class_counts": {
-      "warranted": 17,
-      "overclaimed": 1,
+      "warranted": 16,
+      "overclaimed": 2,
       "contradicted": 0,
       "insufficient": 0
     },
-    "majority_class_accuracy": 0.9444444444444444,
+    "majority_class_accuracy": 0.8888888888888888,
     "coverage": 1.0,
-    "accuracy_all_claims": 0.4444444444444444,
-    "macro_f1_present_gold_classes": 0.3916666666666667,
-    "macro_f1_all_four_classes": 0.19583333333333336,
+    "accuracy_all_claims": 0.3888888888888889,
+    "macro_f1_present_gold_classes": 0.3517786561264822,
+    "macro_f1_all_four_classes": 0.1758893280632411,
     "f1_per_class": {
-      "warranted": 0.5833333333333334,
-      "overclaimed": 0.2,
+      "warranted": 0.5217391304347826,
+      "overclaimed": 0.18181818181818182,
       "contradicted": 0.0,
       "insufficient": 0.0
     },
-    "mean_evidence_set_f1": 0.41759259259259257,
+    "mean_evidence_set_f1": 0.4493827160493827,
     "confusion": {
       "warranted": {
-        "warranted": 7,
+        "warranted": 6,
         "overclaimed": 8,
         "contradicted": 2,
         "insufficient": 0,
         "missing": 0
       },
       "overclaimed": {
-        "warranted": 0,
+        "warranted": 1,
         "overclaimed": 1,
         "contradicted": 0,
         "insufficient": 0,
@@ -115,33 +167,33 @@
     "claims": 18,
     "valid_predictions": 17,
     "gold_class_counts": {
-      "warranted": 17,
-      "overclaimed": 1,
+      "warranted": 16,
+      "overclaimed": 2,
       "contradicted": 0,
       "insufficient": 0
     },
-    "majority_class_accuracy": 0.9444444444444444,
+    "majority_class_accuracy": 0.8888888888888888,
     "coverage": 0.9444444444444444,
-    "accuracy_all_claims": 0.4444444444444444,
-    "macro_f1_present_gold_classes": 0.38257575757575757,
-    "macro_f1_all_four_classes": 0.19128787878787878,
+    "accuracy_all_claims": 0.3888888888888889,
+    "macro_f1_present_gold_classes": 0.3442028985507246,
+    "macro_f1_all_four_classes": 0.1721014492753623,
     "f1_per_class": {
-      "warranted": 0.5833333333333334,
-      "overclaimed": 0.18181818181818182,
+      "warranted": 0.5217391304347826,
+      "overclaimed": 0.16666666666666666,
       "contradicted": 0.0,
       "insufficient": 0.0
     },
-    "mean_evidence_set_f1": 0.3030864197530864,
+    "mean_evidence_set_f1": 0.31803350970017635,
     "confusion": {
       "warranted": {
-        "warranted": 7,
+        "warranted": 6,
         "overclaimed": 9,
         "contradicted": 0,
         "insufficient": 0,
         "missing": 1
       },
       "overclaimed": {
-        "warranted": 0,
+        "warranted": 1,
         "overclaimed": 1,
         "contradicted": 0,
         "insufficient": 0,
@@ -171,33 +223,33 @@
     "claims": 18,
     "valid_predictions": 18,
     "gold_class_counts": {
-      "warranted": 17,
-      "overclaimed": 1,
+      "warranted": 16,
+      "overclaimed": 2,
       "contradicted": 0,
       "insufficient": 0
     },
-    "majority_class_accuracy": 0.9444444444444444,
+    "majority_class_accuracy": 0.8888888888888888,
     "coverage": 1.0,
-    "accuracy_all_claims": 0.5,
-    "macro_f1_present_gold_classes": 0.42000000000000004,
-    "macro_f1_all_four_classes": 0.21000000000000002,
+    "accuracy_all_claims": 0.4444444444444444,
+    "macro_f1_present_gold_classes": 0.38257575757575757,
+    "macro_f1_all_four_classes": 0.19128787878787878,
     "f1_per_class": {
-      "warranted": 0.64,
-      "overclaimed": 0.2,
+      "warranted": 0.5833333333333334,
+      "overclaimed": 0.18181818181818182,
       "contradicted": 0.0,
       "insufficient": 0.0
     },
-    "mean_evidence_set_f1": 0.4324074074074074,
+    "mean_evidence_set_f1": 0.46419753086419757,
     "confusion": {
       "warranted": {
-        "warranted": 8,
+        "warranted": 7,
         "overclaimed": 8,
         "contradicted": 1,
         "insufficient": 0,
         "missing": 0
       },
       "overclaimed": {
-        "warranted": 0,
+        "warranted": 1,
         "overclaimed": 1,
         "contradicted": 0,
         "insufficient": 0,

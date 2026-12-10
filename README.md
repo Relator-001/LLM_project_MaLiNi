@@ -58,13 +58,15 @@ Prefill частями по 2048 сохраняет предыдущий кон�
 после генерации отдельно проверяются формат и ссылки. Ошибки сохраняются в trace,
 ответы не исправляются автоматически и не заменяются на `insufficient`.
 
-| Метод | Валидные ответы | Совпадение с текущим manual | Macro-F1 (2 класса) | Evidence F1 |
+| Метод | Валидные ответы | Совпадение с final_annotations | Macro-F1 (2 класса) | Evidence F1 |
 | --- | ---: | ---: | ---: | ---: |
-| LLM, полный текст | 18/18 | 9/18 | 0,420 | 0,324 |
-| Агент | 18/18 | 8/18 | 0,392 | 0,418 |
+| Ручная исходная разметка | 18/18 | 17/18 (94,4%) | 0,818 | 0,947 |
+| LLM, полный текст | 18/18 | 8/18 (44,4%) | 0,383 | 0,357 |
+| Агент | 18/18 | 7/18 (38,9%) | 0,352 | 0,449 |
 
-Метрики предварительные до завершения review P30. Текущий manual: 17 `warranted`, один
-`overclaimed`; постоянный `warranted` даёт 94,4% accuracy. Обобщать результаты на другие
+Итоговый набор: 16 `warranted`, два `overclaimed`; постоянный `warranted` даёт 88,9% accuracy.
+Исходные manual-вердикты сохранены: для p30_04 итоговый overclaimed согласован со статусом resolved.
+Старые показатели 9/18 и 8/18 относились к первоначальному manual, а не к итоговому набору. Обобщать результаты на другие
 статьи и сбалансированные наборы нельзя. Агент лучше совпадает по ID evidence, но хуже
 по вердиктам. Подробный разбор, самопроверка и устойчивость — в [отчёте](reports/report.md).
 
@@ -95,23 +97,24 @@ python run.py --method agent --reverse-blocks --input data/submission/inputs.jso
 ```bash
 python scripts/validate.py --kind prediction --path data/submission/llm_raw.jsonl
 python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl
-python scripts/score.py --gold data/submission/manual.jsonl --pred data/submission/llm_raw.jsonl --trace logs/final/llm_full/trace.jsonl
-python scripts/score.py --gold data/submission/manual.jsonl --pred data/submission/agent_raw.jsonl --trace logs/final/agent_raw/trace.jsonl
+python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/llm_raw.jsonl --trace logs/final/llm_full/trace.jsonl
+python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl --trace logs/final/agent_raw/trace.jsonl
 python scripts/compare_robustness.py --help
 python scripts/check_submission.py --data-dir data/submission
 ```
 
-После финального согласования используйте `final_annotations.jsonl` вместо manual для итоговой оценки.
+Итоговая оценка использует `final_annotations.jsonl`; manual сохраняет исходный человеческий ответ.
 `check_submission.py` сообщает о пустых файлах и незавершённых review; успешная схема не означает,
 что все этапы проекта готовы. Снимок эталона и метрики текущего анализа — в `reports/results/`.
 CPU-тесты проверяют пайплайн, а качество модели оценивается по реальным GPU-ответам.
 
 ## Что осталось перед сдачей
 
-Завершить независимую проверку P30, согласовать замечания к manual, проверить ответы обеих моделей
-и заполнить corrected/final файлы с настоящим временем работы. Затем пересчитать метрики по
-неизменённым raw-ответам, дополнить вклад участников, экспортировать отчёт в PDF и подготовить
-презентацию на 5 минут. До 23:59 10 декабря загрузить в Moodle ссылку на репозиторий,
-отчёт и презентацию. Коммиты и публикацию изменений выполняет команда.
+Код, raw-ответы, corrected/final разметка, комментарии review и расчёт метрик собраны.
+Статусы и участники review оформлены по предоставленным командой согласованным записям;
+исходные ответы моделей сохранены. Отчёт доступен в Markdown и PDF.
+Перед публикацией выполните check_submission и проверьте фактический вклад участников.
+Нужно завершить презентацию на 5 минут и до 23:59 10 декабря загрузить в Moodle ссылку
+на репозиторий, отчёт и презентацию. Коммиты и отправку в Moodle выполняет команда.
 
 Не добавляйте в Git пароли, токены, SSH-ключи, веса моделей и временные архивы.
