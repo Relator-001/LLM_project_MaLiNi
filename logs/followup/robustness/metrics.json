@@ -825,22 +825,5 @@
       }
     ]
   },
-  "equivalence_confirmations_pending": [
-    "p30_01_rephrase",
-    "p30_01_format",
-    "p30_02_rephrase",
-    "p30_02_format",
-    "p30_04_rephrase",
-    "p30_04_format",
-    "p48_01_rephrase",
-    "p48_01_format",
-    "p48_03_rephrase",
-    "p48_03_format",
-    "p48_05_rephrase",
-    "p48_05_format",
-    "p49_03_rephrase",
-    "p49_03_format",
-    "p49_05_rephrase",
-    "p49_05_format"
-  ]
+  "equivalence_confirmations_pending": []
 }
